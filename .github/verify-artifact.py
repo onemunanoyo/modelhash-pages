@@ -4,6 +4,7 @@ import posixpath
 import re
 import sys
 import tarfile
+from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
@@ -94,7 +95,7 @@ def read_files(archive):
     return files
 
 
-def review_history(previous, files):
+def archive_index(files):
     observations = {}
     for path, body in files.items():
         if path.startswith(OBSERVATIONS):
@@ -119,6 +120,39 @@ def review_history(previous, files):
                 and f"{MANIFESTS}{digest}.json" in files, "invalid archive amendment")
         invalidated.add(digest)
 
+    active = {
+        record["event"]["manifest_digest"]
+        for record in observations.values()
+        if record["result"] == "published" and record["event"]["manifest_digest"]
+    } - invalidated
+    return active, invalidated
+
+
+def review_downloads_and_search(files, active):
+    expected = defaultdict(Counter)
+    for digest in active:
+        manifest = json.loads(files[f"{MANIFESTS}{digest}.json"])
+        for file in manifest["files"]:
+            if file["digests"]:
+                checksum = file["digests"][0]["digest"]
+                require(re.fullmatch(DIGEST, checksum), "invalid SHA-256")
+                path = f"data/hashes/{checksum[:2]}.json"
+                expected[path][(manifest["repo_id"], manifest["revision"], checksum, file["path"])] += 1
+
+    for path, body in files.items():
+        if path.startswith(DOWNLOADS):
+            require(path.split("/")[2] in active, "download for inactive manifest: " + path)
+        elif path.startswith("data/hashes/"):
+            entries = json.loads(body)
+            require(isinstance(entries, list) and entries, "invalid search index: " + path)
+            for entry in entries:
+                require(set(entry) == {"repo", "commit", "digest", "path"}, "invalid search entry: " + path)
+            actual = Counter((entry["repo"], entry["commit"], entry["digest"], entry["path"]) for entry in entries)
+            require(actual == expected.pop(path, None), "search entries differ from active manifests: " + path)
+    require(not expected, "missing search index files")
+
+
+def review_history(previous, files, invalidated):
     for path, body in previous.items():
         if path.startswith((MANIFESTS, OBSERVATIONS)):
             require(files.get(path) == body, "published record removed or changed: " + path)
@@ -162,7 +196,9 @@ def review(archive, output, previous):
         elif path.startswith(OBSERVATIONS):
             require(json.loads(body)["event"]["evidence"] == [], path)
 
-    review_history(read_files(previous), files)
+    active, invalidated = archive_index(files)
+    review_downloads_and_search(files, active)
+    review_history(read_files(previous), files, invalidated)
     for path, body in files.items():
         destination = output / path
         destination.parent.mkdir(parents=True, exist_ok=True)
