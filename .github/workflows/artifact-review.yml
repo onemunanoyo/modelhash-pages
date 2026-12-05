@@ -5,14 +5,22 @@ on:
     inputs:
       commit:
         description: Candidate commit SHA to verify
-        required: true
+        required: false
         type: string
+      publish:
+        description: Deploy the signed main revision from release-control
+        type: boolean
+        default: false
 
 permissions: {}
 
+concurrency:
+  group: modelhash-${{ github.ref == 'refs/heads/release-control' && 'publication' || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   artifact:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.commit != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -27,14 +35,17 @@ jobs:
         id: review
         env:
           PR_COMMIT: ${{ inputs.commit }}
+          RELEASE_SIGNERS: ${{ vars.MODELHASH_RELEASE_SIGNERS }}
         run: |
           set -euo pipefail
           [[ "$PR_COMMIT" =~ ^[a-f0-9]{40}$ ]]
           work=$(mktemp -d)
+          printf '%s\n' "$RELEASE_SIGNERS" > "$work/signers"
           curl -fsSL --proto '=https' --max-time 45 \
             "https://github.com/$GITHUB_REPOSITORY/archive/$PR_COMMIT.tar.gz" -o "$work/site.tar.gz"
           git archive --format=tar.gz --prefix=published/ -o "$work/published.tar.gz" "$GITHUB_SHA"
-          python3 .github/verify-artifact.py "$work/site.tar.gz" "$work/files" "$work/published.tar.gz"
+          python3 .github/verify-artifact.py "$work/site.tar.gz" "$work/files" "$work/published.tar.gz" \
+            --base "$GITHUB_SHA" --signers "$work/signers"
           curl -fsSL --proto '=https' --max-time 45 \
             'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' \
             -o "$work/gitleaks.tar.gz"
@@ -53,5 +64,51 @@ jobs:
           if [[ "$RESULT" == success ]]; then state=success; fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$PR_COMMIT" \
             -f context='modelhash/artifact-review' -f state="$state" \
-            -f description='Static file, history, checksum, and secret scan' \
+            -f description='Signed approval, static files, history, checksum, and secret scan' \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
+
+  release-artifact:
+    if: github.ref == 'refs/heads/release-control' && inputs.commit == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the signed main revision
+        env:
+          RELEASE_SIGNERS: ${{ vars.MODELHASH_RELEASE_SIGNERS }}
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          printf '%s\n' "$RELEASE_SIGNERS" > "$work/signers"
+          git fetch --no-tags --depth=2 origin refs/heads/main
+          release=$(git rev-parse FETCH_HEAD)
+          prior=$(git rev-parse "$release^")
+          git archive --format=tar.gz --prefix=release/ -o "$work/site.tar.gz" "$release"
+          git archive --format=tar.gz --prefix=published/ -o "$work/published.tar.gz" "$prior"
+          python3 .github/verify-artifact.py "$work/site.tar.gz" "$RUNNER_TEMP/modelhash-site" "$work/published.tar.gz" \
+            --base "$prior" --signers "$work/signers" --site-only
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: inputs.publish
+        with:
+          path: ${{ runner.temp }}/modelhash-site
+          retention-days: 1
+
+  deploy:
+    if: github.ref == 'refs/heads/release-control' && inputs.publish
+    needs: release-artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
