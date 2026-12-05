@@ -1,15 +1,18 @@
 name: Verify frozen Pages files
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Candidate commit SHA to verify
+        required: true
+        type: string
 
 permissions: {}
 
 jobs:
   artifact:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -18,12 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Verify candidate as data
         id: review
         env:
-          PR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          PR_COMMIT: ${{ inputs.commit }}
         run: |
           set -euo pipefail
           [[ "$PR_COMMIT" =~ ^[a-f0-9]{40}$ ]]
@@ -41,7 +44,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          PR_COMMIT: ${{ inputs.commit }}
           RESULT: ${{ steps.review.outcome }}
         run: |
           [[ "$PR_COMMIT" =~ ^[a-f0-9]{40}$ ]]
