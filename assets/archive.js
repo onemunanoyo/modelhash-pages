@@ -26,6 +26,7 @@
   const heading = document.getElementById('results-title');
   const summary = document.getElementById('search-status');
   const strings = form.dataset;
+  const controls = new RegExp("\\p{Bidi_Control}", 'gu');
   let active;
 
   const read = async (path, signal) => {
@@ -60,7 +61,8 @@
         if (showFile) {
           const file = document.createElement('code');
           file.className = 'secondary';
-          file.textContent = row.path;
+          file.textContent = row.path.replace(controls, (character) =>
+            '[U+' + character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0') + ']');
           const commit = document.createElement('code');
           commit.className = 'secondary';
           commit.textContent = row.commit;
