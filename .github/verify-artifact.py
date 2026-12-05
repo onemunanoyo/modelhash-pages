@@ -1,9 +1,11 @@
+import argparse
 import hashlib
 import json
 import posixpath
 import re
-import sys
+import subprocess
 import tarfile
+import tempfile
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -19,6 +21,10 @@ DATA = (
 PAGE = rf"(?:en/)?(?:about\.html|index\.html|models/{REPO}/(?:[0-9a-f]{{40}}/)?index\.html)"
 FIXED = {".nojekyll", "CNAME", "assets/archive.css", "assets/archive.js",
          ".github/workflows/artifact-review.yml", ".github/verify-artifact.py"}
+APPROVAL = ".github/release.json"
+SIGNATURE = APPROVAL + ".sig"
+RELEASE_CONFIG = {".nojekyll", "CNAME", ".github/workflows/artifact-review.yml", ".github/verify-artifact.py",
+                  APPROVAL, SIGNATURE}
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'"
 OBSERVATIONS = "data/v1/observations/"
 MANIFESTS = "data/manifests/"
@@ -86,10 +92,15 @@ def read_files(archive):
                 continue
             root, separator, path = entry.name.partition("/")
             require(root and separator and entry.isfile(), "unexpected archive entry")
-            require(path in FIXED or re.fullmatch(PAGE, path) or re.fullmatch(DATA, path), path)
+            require(path in FIXED or path in {APPROVAL, SIGNATURE} or re.fullmatch(PAGE, path)
+                    or re.fullmatch(DATA, path), path)
             require(path not in files, "duplicate file")
             size += entry.size
-            require(len(files) < 10_002 and size <= 25 * 1024 * 1024 + 65_536, "artifact size")
+            require(len(files) < 10_006 and size <= 27 * 1024 * 1024, "artifact size")
+            if path == APPROVAL:
+                require(entry.size <= 2 * 1024 * 1024, "approval size")
+            if path == SIGNATURE:
+                require(entry.size <= 4096, "signature size")
             with bundle.extractfile(entry) as stream:
                 files[path] = stream.read()
     return files
@@ -168,7 +179,33 @@ def review_history(previous, files, invalidated):
             require(path in files, "published model page removed: " + path)
 
 
-def review(archive, output, previous):
+def verify_approval(files, expected_base, signers):
+    report = files.get(APPROVAL)
+    signature = files.get(SIGNATURE)
+    require(report and signature and signers.stat().st_size, "signed release approval required")
+    with tempfile.TemporaryDirectory(prefix="modelhash-signature-") as directory:
+        path = Path(directory, "release.sig")
+        path.write_bytes(signature)
+        subprocess.run(
+            ["ssh-keygen", "-Y", "verify", "-f", str(signers), "-I", "modelhash-pages",
+             "-n", "modelhash-pages-release", "-s", str(path)],
+            input=report, check=True,
+        )
+    approval = json.loads(report)
+    require(re.fullmatch(r"[0-9a-f]{40}", expected_base) and approval["base_commit"] == expected_base,
+            "approval belongs to a different base commit")
+    inventory = [
+        {"path": path, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+        for path, body in sorted(files.items()) if path not in RELEASE_CONFIG
+    ]
+    encoded = json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()
+    require(inventory == approval["files"] and len(inventory) == approval["file_count"]
+            and sum(file["bytes"] for file in inventory) == approval["total_bytes"]
+            and hashlib.sha256(encoded).hexdigest() == approval["release_sha256"],
+            "release differs from signed approval")
+
+
+def review(archive, output, previous, expected_base=None, signers=None, site_only=False):
     files = read_files(archive)
     require(files.get("CNAME") in {b"modelhash.onemunanoyo.org", b"modelhash.onemunanoyo.org\n"}, "unexpected CNAME")
     require(files.get(".nojekyll") == b"", "unexpected .nojekyll")
@@ -199,7 +236,11 @@ def review(archive, output, previous):
     active, invalidated = archive_index(files)
     review_downloads_and_search(files, active)
     review_history(read_files(previous), files, invalidated)
+    if expected_base is not None:
+        verify_approval(files, expected_base, signers)
     for path, body in files.items():
+        if site_only and path.startswith(".github/"):
+            continue
         destination = output / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(body)
@@ -207,4 +248,16 @@ def review(archive, output, previous):
 
 
 if __name__ == "__main__":
-    review(sys.argv[1], Path(sys.argv[2]), sys.argv[3])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("archive")
+    parser.add_argument("output", type=Path)
+    parser.add_argument("previous")
+    parser.add_argument("--base")
+    parser.add_argument("--signers", type=Path)
+    parser.add_argument("--site-only", action="store_true")
+    args = parser.parse_args()
+    if (args.base is None) != (args.signers is None):
+        parser.error("--base and --signers are required together")
+    if args.site_only and args.base is None:
+        parser.error("--site-only requires a signed approval")
+    review(args.archive, args.output, args.previous, args.base, args.signers, args.site_only)
