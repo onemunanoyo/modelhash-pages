@@ -19,6 +19,9 @@ PAGE = rf"(?:en/)?(?:about\.html|index\.html|models/{REPO}/(?:[0-9a-f]{{40}}/)?i
 FIXED = {".nojekyll", "CNAME", "assets/archive.css", "assets/archive.js",
          ".github/workflows/artifact-review.yml", ".github/verify-artifact.py"}
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'"
+OBSERVATIONS = "data/v1/observations/"
+MANIFESTS = "data/manifests/"
+DOWNLOADS = ("data/checksums/", "data/gguf/")
 
 
 def require(condition, message):
@@ -91,7 +94,47 @@ def read_files(archive):
     return files
 
 
-def review(archive, output):
+def review_history(previous, files):
+    observations = {}
+    for path, body in files.items():
+        if path.startswith(OBSERVATIONS):
+            record = json.loads(body)
+            event_id = record["event"]["event_id"]
+            require(event_id not in observations, "duplicate observation: " + path)
+            observations[event_id] = record
+
+    invalidated = set()
+    for record in observations.values():
+        if record["result"] != "invalidated":
+            continue
+        event = record["event"]
+        amendment = event["amendment"]
+        digest = amendment["affected_digest"]
+        prior = observations[amendment["target_event_id"]]
+        target = prior["event"]
+        require(event["result"] == "invalidated" and event["manifest_digest"] is None
+                and re.fullmatch(DIGEST, digest) and prior["seq"] < record["seq"]
+                and "amendment" not in target and target["manifest_digest"] == digest
+                and (target["repo_id"], target["revision"]) == (event["repo_id"], event["revision"])
+                and f"{MANIFESTS}{digest}.json" in files, "invalid archive amendment")
+        invalidated.add(digest)
+
+    for path, body in previous.items():
+        if path.startswith((MANIFESTS, OBSERVATIONS)):
+            require(files.get(path) == body, "published record removed or changed: " + path)
+        elif path.startswith(DOWNLOADS):
+            digest = path.split("/")[2]
+            if digest in invalidated:
+                continue
+            if path.endswith("/index.json"):
+                require(path in files, "published GGUF index removed: " + path)
+            else:
+                require(files.get(path) == body, "published download removed or changed: " + path)
+        elif path.startswith(("models/", "en/models/")):
+            require(path in files, "published model page removed: " + path)
+
+
+def review(archive, output, previous):
     files = read_files(archive)
     require(files.get("CNAME") in {b"modelhash.onemunanoyo.org", b"modelhash.onemunanoyo.org\n"}, "unexpected CNAME")
     require(files.get(".nojekyll") == b"", "unexpected .nojekyll")
@@ -102,7 +145,7 @@ def review(archive, output):
             html.feed(body.decode())
             html.close()
             require(html.policy, path)
-        elif path.startswith("data/manifests/") or path.endswith("/manifest.json"):
+        elif path.startswith(MANIFESTS) or path.endswith("/manifest.json"):
             manifest = json.loads(body)
             digest = PurePosixPath(path).name.removesuffix(".json")
             if digest == "manifest":
@@ -116,9 +159,10 @@ def review(archive, output):
             else:
                 manifest_path = posixpath.join(posixpath.dirname(path), "manifest.json")
             require(body and body == checksum_bytes(json.loads(files[manifest_path])), path)
-        elif path.startswith("data/v1/observations/"):
+        elif path.startswith(OBSERVATIONS):
             require(json.loads(body)["event"]["evidence"] == [], path)
 
+    review_history(read_files(previous), files)
     for path, body in files.items():
         destination = output / path
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -127,4 +171,4 @@ def review(archive, output):
 
 
 if __name__ == "__main__":
-    review(sys.argv[1], Path(sys.argv[2]))
+    review(sys.argv[1], Path(sys.argv[2]), sys.argv[3])
