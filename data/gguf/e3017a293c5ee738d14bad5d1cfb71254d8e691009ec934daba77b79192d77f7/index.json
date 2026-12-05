@@ -1,0 +1,1 @@
+{"schema_version":1,"source_manifest_sha256":"e3017a293c5ee738d14bad5d1cfb71254d8e691009ec934daba77b79192d77f7","variants":[{"checksums_available":true,"coverage_status":"complete","expected_files":1,"file_count":1,"inventory_status":"complete","manifest_sha256":"423e072a7632d0a6354199b737591ec87f0ef2ad7eb6eb0b88ffe8c19110f840","quantization":null,"stem":"Qwen4-35B-A3B-TQT"}]}
