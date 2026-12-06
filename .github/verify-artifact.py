@@ -1,4 +1,5 @@
 import argparse
+import base64
 import hashlib
 import json
 import posixpath
@@ -19,6 +20,7 @@ DATA = (
     r"v1/observations/\d{4}-\d{2}-\d{2}/[0-9a-f-]{36}\.json)"
 )
 PAGE = rf"(?:en/)?(?:about\.html|index\.html|models/{REPO}/(?:[0-9a-f]{{40}}/)?index\.html)"
+ASSET = re.compile(rf"assets/archive\.(?:({DIGEST})\.)?(css|js)")
 FIXED = {".nojekyll", "CNAME", "assets/archive.css", "assets/archive.js",
          ".github/workflows/artifact-review.yml", ".github/verify-artifact.py"}
 APPROVAL = ".github/release.json"
@@ -37,11 +39,13 @@ def require(condition, message):
 
 
 class Page(HTMLParser):
-    def __init__(self, path, files):
+    def __init__(self, path, files, allow_legacy):
         super().__init__(convert_charrefs=True)
         self.path = path
         self.files = files
+        self.allow_legacy = allow_legacy
         self.policy = False
+        self.assets = set()
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -52,8 +56,20 @@ class Page(HTMLParser):
             if directive:
                 require(directive == "content-security-policy" and attrs.get("content") == CSP, self.path)
                 self.policy = True
-        if tag == "script":
-            require(self.policy and "src" in attrs, self.path)
+        extension = {"script": "js", "link": "css"}.get(tag)
+        if extension:
+            require(self.policy and extension not in self.assets, self.path)
+            attribute = "src" if tag == "script" else "href"
+            require(attribute in attrs and (tag != "link" or attrs.get("rel") == "stylesheet"), self.path)
+            target = urlsplit(attrs[attribute])
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(self.path), target.path))
+            asset = ASSET.fullmatch(path)
+            require(asset and asset[2] == extension and path in self.files and not target.fragment, self.path)
+            digest = hashlib.sha256(self.files[path]).digest()
+            require((asset[1] == digest.hex() and not target.query) or
+                    (self.allow_legacy and not asset[1] and target.query == "v=" + digest.hex()), self.path)
+            require(attrs.get("integrity") == "sha256-" + base64.b64encode(digest).decode(), self.path)
+            self.assets.add(extension)
         if tag == "form":
             require(attrs.get("method") == "get" and attrs.get("action") == "./index.html", self.path)
         for key in ("href", "src", "action"):
@@ -66,8 +82,6 @@ class Page(HTMLParser):
             else:
                 path = posixpath.normpath(posixpath.join(posixpath.dirname(self.path), target.path))
                 require(path in self.files, self.path)
-                if tag == "script":
-                    require(path == "assets/archive.js", self.path)
 
 
 def checksum_bytes(manifest):
@@ -92,7 +106,7 @@ def read_files(archive):
                 continue
             root, separator, path = entry.name.partition("/")
             require(root and separator and entry.isfile(), "unexpected archive entry")
-            require(path in FIXED or path in {APPROVAL, SIGNATURE} or re.fullmatch(PAGE, path)
+            require(path in FIXED or path in {APPROVAL, SIGNATURE} or ASSET.fullmatch(path) or re.fullmatch(PAGE, path)
                     or re.fullmatch(DATA, path), path)
             require(path not in files, "duplicate file")
             size += entry.size
@@ -165,7 +179,7 @@ def review_downloads_and_search(files, active):
 
 def review_history(previous, files, invalidated):
     for path, body in previous.items():
-        if path.startswith((MANIFESTS, OBSERVATIONS)):
+        if path.startswith((MANIFESTS, OBSERVATIONS)) or ASSET.fullmatch(path):
             require(files.get(path) == body, "published record removed or changed: " + path)
         elif path.startswith(DOWNLOADS):
             digest = path.split("/")[2]
@@ -207,15 +221,20 @@ def verify_approval(files, expected_base, signers):
 
 def review(archive, output, previous, expected_base=None, signers=None, site_only=False):
     files = read_files(archive)
+    previous_files = read_files(previous)
+    allow_legacy = (not any((asset := ASSET.fullmatch(path)) and asset[1] for path in previous_files)
+                    and all(previous_files.get(path) == body for path, body in files.items() if path.endswith(".html")))
     require(files.get("CNAME") in {b"modelhash.onemunanoyo.org", b"modelhash.onemunanoyo.org\n"}, "unexpected CNAME")
     require(files.get(".nojekyll") == b"", "unexpected .nojekyll")
-    require({"index.html", "en/index.html", "assets/archive.js", "assets/archive.css"} <= files.keys(), "missing homepage")
+    require({"index.html", "en/index.html"} <= files.keys(), "missing homepage")
     for path, body in files.items():
         if path.endswith(".html"):
-            html = Page(path, files)
+            html = Page(path, files, allow_legacy)
             html.feed(body.decode())
             html.close()
-            require(html.policy, path)
+            require(html.policy and html.assets == {"js", "css"}, path)
+        elif asset := ASSET.fullmatch(path):
+            require(asset[1] == hashlib.sha256(body).hexdigest() if asset[1] else previous_files.get(path) == body, path)
         elif path.startswith(MANIFESTS) or path.endswith("/manifest.json"):
             manifest = json.loads(body)
             digest = PurePosixPath(path).name.removesuffix(".json")
@@ -235,7 +254,7 @@ def review(archive, output, previous, expected_base=None, signers=None, site_onl
 
     active, invalidated = archive_index(files)
     review_downloads_and_search(files, active)
-    review_history(read_files(previous), files, invalidated)
+    review_history(previous_files, files, invalidated)
     if expected_base is not None:
         verify_approval(files, expected_base, signers)
     for path, body in files.items():
