@@ -1,13 +1,23 @@
 {
-  "base_commit": "f9e16337196e434013dc78b10aaa6c6355ed75e9",
-  "release_sha256": "e5fa6d906256296aac0fdee75a4d20fe34f41b7d3229721553665ba9efd98599",
-  "file_count": 936,
-  "total_bytes": 9621300,
+  "base_commit": "3489eefb891c61a46d42bf66ab3d3c4f15ad0f31",
+  "release_sha256": "294f47505414f13ba02dd4680f8923eeeef7ac10d6d2875b9c5784582cc97658",
+  "file_count": 938,
+  "total_bytes": 9630852,
   "files": [
     {
       "path": "about.html",
-      "bytes": 2075,
-      "sha256": "5e6c9c24b6cdebf4aa800f8ca34d4d76e1590d362137135523ef4530baad4e6b"
+      "bytes": 2071,
+      "sha256": "0c7dbe91dacea0ee0c88be70f990bf9c8f3e9bef03ba0bd147278fbfcbbc69a1"
+    },
+    {
+      "path": "assets/archive.1eb7c7a525a3d6ce84aa8bbe6ac94c5f362ca5f4aebc91faf23c4743911866ff.css",
+      "bytes": 5764,
+      "sha256": "1eb7c7a525a3d6ce84aa8bbe6ac94c5f362ca5f4aebc91faf23c4743911866ff"
+    },
+    {
+      "path": "assets/archive.9229b1cfb8cb56012d0282adf28f5b87ba7405ba7367f4ecfe581e99066645eb.js",
+      "bytes": 4724,
+      "sha256": "9229b1cfb8cb56012d0282adf28f5b87ba7405ba7367f4ecfe581e99066645eb"
     },
     {
       "path": "assets/archive.css",
@@ -3521,1168 +3531,1168 @@
     },
     {
       "path": "en/about.html",
-      "bytes": 1946,
-      "sha256": "5fe48ec4aa888c3d54188af0c4ce5184dc2bbb66f109da2e66a054ed10ec588b"
+      "bytes": 1942,
+      "sha256": "b85314b4120bc14aac9a9db97823eccc903f25d27ada6431283b5024e6940bc3"
     },
     {
       "path": "en/index.html",
-      "bytes": 14638,
-      "sha256": "e528e0b85ebc281d31ae034f8817c46b988b202e62c8e5c50fc59e1eb637029a"
+      "bytes": 14634,
+      "sha256": "92f48b6ff63b21d1686b34a20a8db600ef86c524f7fac581253ecc66c6af82e5"
     },
     {
       "path": "en/models/8q0sb/kokoro-multilingual-one-voice/acfb8d0d917786c8b49f818c7275c9a4971ddd2f/index.html",
-      "bytes": 114080,
-      "sha256": "a0d39ff9cc224d387f6ee400cce29834d81aa32b27d821d4013c749d05b3532f"
+      "bytes": 114076,
+      "sha256": "00c1af5859c7b2ef390e0708b9a31aa7ce78f3b9a610fcc84840185c0f88a1e5"
     },
     {
       "path": "en/models/8q0sb/kokoro-multilingual-one-voice/index.html",
-      "bytes": 2659,
-      "sha256": "f50f416a39ac73dee354b2dc3bbfa0e69b110ca4c3bb1ac20a6cff60f280c8f8"
+      "bytes": 2655,
+      "sha256": "965add95702774b7cb89650e2fa3b912b0c352e269b8167821ff289b55b749ca"
     },
     {
       "path": "en/models/ASDASD12321WSX/MyAwesomeModel-TestRepo/a8b31742dc0d71f4f31c9123596539a7dbea29cd/index.html",
-      "bytes": 4575,
-      "sha256": "7f4b2202420da5beee4daa569ae6df468f32023c9b0bfc13f56e5c4313bb72cc"
+      "bytes": 4571,
+      "sha256": "6770063b897c4bb5f98e3dffa3e9ef24d01c80e37f09ab3e500388a1551c0a7c"
     },
     {
       "path": "en/models/ASDASD12321WSX/MyAwesomeModel-TestRepo/index.html",
-      "bytes": 2671,
-      "sha256": "662b3ea8e76439f2ae9c87bd97f3cd472c57546be6b7cbc11b06d538c1844089"
+      "bytes": 2667,
+      "sha256": "decd875f961d1a7aba8a61863acf8abfb69a86ce4209416562ede7508efc2202"
     },
     {
       "path": "en/models/Arko007/Zenyx-V3-Base/79c601d8a8329c002bad80b2bc86adf9eb437212/index.html",
-      "bytes": 89581,
-      "sha256": "a29e6ae71c40b1cf7f74071ad21de1425e0af9ae1260cbceba9ee1141ec97ef3"
+      "bytes": 89577,
+      "sha256": "f270d905a9e3dc639a1b6b529b4662709f8193359a3bd0f4781b5b45e369d4e7"
     },
     {
       "path": "en/models/Arko007/Zenyx-V3-Base/index.html",
-      "bytes": 2603,
-      "sha256": "54911b672adb764a921ac5973542e5c1a523fc1871832fa6fba76d18ffbc3d08"
+      "bytes": 2599,
+      "sha256": "3b9ae023cf1a640d12fe67555730a0d2877dccce9a121b9beda2ce46abed1c30"
     },
     {
       "path": "en/models/AtomicChat/Qwen4-35B-A3B-GGUF/10a32931bc6fe77cd89b8f1bb2cb930dc9c1dd23/index.html",
-      "bytes": 66536,
-      "sha256": "9248b3a36b1ffbb5627142f8e37dc57f735b4d53353a87694e37a5ff16e91ba7"
+      "bytes": 66532,
+      "sha256": "627dbdd71334d611af98cf99773b9b1f44f16594f7c6cec038b6e2ecaccae773"
     },
     {
       "path": "en/models/AtomicChat/Qwen4-35B-A3B-GGUF/index.html",
-      "bytes": 2635,
-      "sha256": "17c353517e3636b551a8cdf14986fe48c4d7df18f8fa93ab087c8825a4c29220"
+      "bytes": 2631,
+      "sha256": "adc5e15a3a48637371420e6f5f1fd4a34f0cf01938a880866d52854ad0043351"
     },
     {
       "path": "en/models/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/cad1f6be6a0dfaf5fa1fbdd47b2f7a18dd547681/index.html",
-      "bytes": 27982,
-      "sha256": "2913850ce3efdeedfe9cc7378285db3fa1d93fb475ebcf9a138a6b94fb01cc66"
+      "bytes": 27978,
+      "sha256": "5dffd0b53a673dfd0ca355a68e8ec0a09cf9be5f9f2c98571b9a6c9114b084e1"
     },
     {
       "path": "en/models/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/index.html",
-      "bytes": 2679,
-      "sha256": "057e0640ba595e7699adf3d92a3ebc240c1e4f30519ab2bf9bb5a3e358e963f9"
+      "bytes": 2675,
+      "sha256": "5e2fb82a0e848b51a8a0781349a52fa69b50216a9ab6ae68914378849cd8d037"
     },
     {
       "path": "en/models/CertEdge/whisper-base.en-onnx/f6f69b670dc06eb7b7032bc1f6d69bea93a33753/index.html",
-      "bytes": 6730,
-      "sha256": "d6eada075ec13f7e0811f71a142bc745526188d5d5d6a564614ebe8cb4a86c68"
+      "bytes": 6726,
+      "sha256": "dd4bc709ea76a5fe4fb4765324fed8e4f242c6bb26d7584786653571ccdcd958"
     },
     {
       "path": "en/models/CertEdge/whisper-base.en-onnx/index.html",
-      "bytes": 2635,
-      "sha256": "332cb931af56939ba2f09fa06503396855ffd10e60c33276d55cebda8d11fa66"
+      "bytes": 2631,
+      "sha256": "33092b6cdcf00b48a44c4421e75136575b2a65d6fd42b0698dd7659aeea4e96a"
     },
     {
       "path": "en/models/Franklalalala/rudra-expiry-1129-soc-h0nacf/b3b3fc39cb50c7686a58c5d51493fcd081ac8234/index.html",
-      "bytes": 101286,
-      "sha256": "ff8d466498055661dad9fa1d34425336da5edeb28c1f69185891808ec259bbdc"
+      "bytes": 101282,
+      "sha256": "92eb50c8244ee9633a42c46983cf7cee53608b3a57addd98dc346214d48ff382"
     },
     {
       "path": "en/models/Franklalalala/rudra-expiry-1129-soc-h0nacf/index.html",
-      "bytes": 2687,
-      "sha256": "484bc0e672dc868761636cccd4ba0c63032a17da56bcfc399ca7aa3dd9f4f768"
+      "bytes": 2683,
+      "sha256": "fda821ff8cdcf074c4a690bf632dc28e2546e7cd62607d8c6adfdaa1fcfa39b9"
     },
     {
       "path": "en/models/HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP/9654466e82d83f5ebfe1518a369bc5900873abb1/index.html",
-      "bytes": 10477,
-      "sha256": "8b78636889d80ae22c04447b2664e95c09b32041a81c468f89917b6b107577b8"
+      "bytes": 10473,
+      "sha256": "cf386fb83ec3b149511476ae8de7d7db397ff63e888e827cbdefe00ba3951d2f"
     },
     {
       "path": "en/models/HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP/index.html",
-      "bytes": 2743,
-      "sha256": "3841313555e92d3c7838dac9eee0f17208bdaaf9ab067d38eea44e931bad8ac5"
+      "bytes": 2739,
+      "sha256": "96841452e5ed640a6fe3fa9df4517f350054d3298d4c15be2feb8f1b76b4c0e0"
     },
     {
       "path": "en/models/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/993a5971fda8f30dd1b7eb2654792ba4415c7460/index.html",
-      "bytes": 29508,
-      "sha256": "a7cd72cf0187099791742ac6186cdf2c4ff5ce0f9d282ee2b03372e2882a392b"
+      "bytes": 29504,
+      "sha256": "f1aaf9ccd69c8315ce46039ecb28fd28c62261c499fb26743a318f01ed412390"
     },
     {
       "path": "en/models/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/index.html",
-      "bytes": 2759,
-      "sha256": "bf2175e4a7c7f46e726fd86f25c1065f963b20cb5b9bea88832468a4b2fdccf6"
+      "bytes": 2755,
+      "sha256": "5b4af15fe4d872ba7ccd4cee24dc443c832ac3f5f6dc45e7588e6497f4956682"
     },
     {
       "path": "en/models/HuggingFaceTB/SmolLM2-1.7B-Instruct/31b70e2e869a7173562077fd711b654946d38674/index.html",
-      "bytes": 10986,
-      "sha256": "baf9f81f2f1f0ee5eedb5b4a330cc738d62428dab4e5dce1e7b043e2dd770abf"
+      "bytes": 10982,
+      "sha256": "865a65471bd75edccca93835ed19555d0d08a40c1c8e68289d2c1704ee5494be"
     },
     {
       "path": "en/models/HuggingFaceTB/SmolLM2-1.7B-Instruct/index.html",
-      "bytes": 2659,
-      "sha256": "496330b031ad7842e64c2053e2ff5cbdedfc230d069e94710922a444d0dbfa19"
+      "bytes": 2655,
+      "sha256": "5532f7ce64224cbdd6062b4cf4bcc984574017ed21aa8b2973b364beaab59ca6"
     },
     {
       "path": "en/models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/f0da1097633dd7c2f5733e4077cff861be122245/index.html",
-      "bytes": 19530,
-      "sha256": "02cf68c9b38d0befce64583f37d042fd5ed9dfcf8ee98bcab8ca71feb724efcf"
+      "bytes": 19526,
+      "sha256": "bdfece372a99c497419824bfbf378c57d6c145439c6c407dbac2daed441cfd44"
     },
     {
       "path": "en/models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/index.html",
-      "bytes": 2675,
-      "sha256": "9cd3f1e4b4ebc05dba8a1b685c0aaf5992fb2635af3be942713a8f45b8c540e0"
+      "bytes": 2671,
+      "sha256": "31ec853737ef83b7086ce50b8459620210656c6776c33910a5af85c9ee122765"
     },
     {
       "path": "en/models/ISTA-DASLab/Kimi-K3-P48NVFP4-MoESQ/3d0777731c51b6771f3ecdac8b9862f28fea5e97/index.html",
-      "bytes": 44807,
-      "sha256": "4a25a5975619612bc88781b1e988fc61eda7aab29b8e1eeda3593eb83f535b76"
+      "bytes": 44803,
+      "sha256": "76163ce32a2897e0b941846a338d332c4442963a752e0dd93477fdb556c49541"
     },
     {
       "path": "en/models/ISTA-DASLab/Kimi-K3-P48NVFP4-MoESQ/index.html",
-      "bytes": 2655,
-      "sha256": "09426244b96af0009a2ab2ceb48fe1dcd847ffdbf4eac61980ba42bba528391d"
+      "bytes": 2651,
+      "sha256": "12b5fb8dcf06790ed5c163b8ba5abb047ac336720bd8b70e996abab68005a112"
     },
     {
       "path": "en/models/Miku-chan/JunhoDRIPPINV2/7f2ef54f0c0b0c86c8d8222a4c6e6beaee600673/index.html",
-      "bytes": 3212,
-      "sha256": "f148c902abf8479e0087851b92bf3ed273aed56a1858f0c7afe1ced9119221e1"
+      "bytes": 3208,
+      "sha256": "6a6151b011f7ad20468d2d27228253f6530ebc799c4211417eac5a03b07f46b3"
     },
     {
       "path": "en/models/Miku-chan/JunhoDRIPPINV2/index.html",
-      "bytes": 2615,
-      "sha256": "3301d524cb4f481cb08a35f5713ec2d478f02d174bdab35898dcc7bd065fbce9"
+      "bytes": 2611,
+      "sha256": "f4ddf6c892fea02d4b9ae1f71ee03364ae83cba6e4efbb9bf26ec154dfeb8572"
     },
     {
       "path": "en/models/Qwen/Qwen2.5-7B-Instruct-GGUF/bb5d59e06d9551d752d08b292a50eb208b07ab1f/index.html",
-      "bytes": 30579,
-      "sha256": "7e68d54d7741aaf61a6cfdbf7a474fa4f5809fb2549e4c9d50b1ef958857dcd0"
+      "bytes": 30575,
+      "sha256": "c78503ca502402e5888e4af6fcf5cf29937615ca2357dd59c6ed679732be4133"
     },
     {
       "path": "en/models/Qwen/Qwen2.5-7B-Instruct-GGUF/index.html",
-      "bytes": 2635,
-      "sha256": "392d1e04d484b419c83a693a06de294cf79df68e8e0d68b27738259502a05738"
+      "bytes": 2631,
+      "sha256": "b31f36cbb543b82c831584ce93954f91fa0e3ceb515f9ed17b4b0a88aeb487ed"
     },
     {
       "path": "en/models/Qwen/Qwen2.5-7B/d149729398750b98c0af14eb82c78cfe92750796/index.html",
-      "bytes": 7155,
-      "sha256": "95f06166cd5c293e9c1416748c0326c5cb76d2ae282141d5eb459b70e724abaa"
+      "bytes": 7151,
+      "sha256": "786a74ab97afe2051d5ec20413c1ef1922352cc5294a624ec66ef5b418c55348"
     },
     {
       "path": "en/models/Qwen/Qwen2.5-7B/index.html",
-      "bytes": 3251,
-      "sha256": "71240ba340c79467466aac9bea6d6618a03d7700f66d721767fa029592809b36"
+      "bytes": 3247,
+      "sha256": "1af9216183155d67891303c3ef8bdef8eb9fcf268f8be044aa0e824eeab2182f"
     },
     {
       "path": "en/models/Qwen/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/index.html",
-      "bytes": 5411,
-      "sha256": "5927172d07287dd651814d5d69ca7ddbcbe03851652216f655fd94ad516bb9cd"
+      "bytes": 5407,
+      "sha256": "a449419becc8fc440e197cf3b9309343e0702e62c24239a7b3a8c9d1a22bbee3"
     },
     {
       "path": "en/models/Qwen/Qwen3-0.6B/index.html",
-      "bytes": 2579,
-      "sha256": "0c426aef25728b937e2ffccd8a104214cc3c481096c59d5154d4551e04ed454b"
+      "bytes": 2575,
+      "sha256": "e4071f8c4180f78660ccd4c3a31e2f17910e45b0ad49960974b9fa2c59028d9c"
     },
     {
       "path": "en/models/Qwen/Qwen3-4B-Instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/index.html",
-      "bytes": 6388,
-      "sha256": "e1f27920d42158191deed3aa1362ae8d8fb014fae591a57d7fe144aade501ad6"
+      "bytes": 6384,
+      "sha256": "4a0aae455e042f2bb7148958bdc2fd95a8d7fed967079cdb34b2be08d9854bce"
     },
     {
       "path": "en/models/Qwen/Qwen3-4B-Instruct-2507/index.html",
-      "bytes": 2627,
-      "sha256": "25a13e5f581a608b34016fc0879e7cdce7736d522393ffc3a7a8d96dbad0815f"
+      "bytes": 2623,
+      "sha256": "25719c8728a09ab529295a7a99b6a17d92beae083e2e537ecf13e095bd85be85"
     },
     {
       "path": "en/models/Qwen/Qwen3.5-2B/15852e8c16360a2fea060d615a32b45270f8a8fc/index.html",
-      "bytes": 6116,
-      "sha256": "f508c8e05176cbb3bb353a719a92bf851055a53b5dc7e486183d6c627c3c14ef"
+      "bytes": 6112,
+      "sha256": "8bbee36222f1dabe50d3168ce3eea73aa7e2225e8b244c4f24966e426585efc4"
     },
     {
       "path": "en/models/Qwen/Qwen3.5-2B/index.html",
-      "bytes": 2915,
-      "sha256": "541a34a604c8061bd05e21d25888401eaf41d1f980404c81b0d2ac000e28bbb9"
+      "bytes": 2911,
+      "sha256": "f48cc2a77da93046ce9c5cb46ec037a428cd0490a0a46d0efb1b8cdb18d10f55"
     },
     {
       "path": "en/models/Qwen/Qwen4-35B-A3B-FP8/4d35041fcd017a5608bd83bb65388757919d029c/index.html",
-      "bytes": 20234,
-      "sha256": "cee546796ef672eb375544c09dffffac0f9f52d41b460ee424eb4ed21ec5b589"
+      "bytes": 20230,
+      "sha256": "b024758ffb95f92e568b86721c08a5130906525edf2752be27f708fab0a69e68"
     },
     {
       "path": "en/models/Qwen/Qwen4-35B-A3B-FP8/index.html",
-      "bytes": 2607,
-      "sha256": "65bd11e8ddfc59bb1428e2fdb2930c44ba05667f7d80581542ae619a04320eb3"
+      "bytes": 2603,
+      "sha256": "0a9d0aff840df9173a34c3a7975f5beb93e56819e157106b2512badc537edf88"
     },
     {
       "path": "en/models/Qwen/Qwen4-35B-A3B/849378c8db0d4537b7c6731738147378729d8920/index.html",
-      "bytes": 20220,
-      "sha256": "899b35602ea07899f8fb03070dbafda1ec657952b9d44fe79fd97391a354dd7a"
+      "bytes": 20216,
+      "sha256": "bdd2e8c9744a669f008901d9785230668e308afe99414ae96e8c022ca3492e2d"
     },
     {
       "path": "en/models/Qwen/Qwen4-35B-A3B/index.html",
-      "bytes": 2591,
-      "sha256": "6fa3a9866d25bea308eadda75f6cb16ce0a5eaaabc0200798f76c968d7cc6a5f"
+      "bytes": 2587,
+      "sha256": "9fa65d9a4d768acc38b65af508a4d11b0d23714f3f4482a93fc4fb29e9607f4b"
     },
     {
       "path": "en/models/Tanvir106/TokenCal-Q1-Research/5d7a0190fb2e1bd920ffd5180155603f677d1741/index.html",
-      "bytes": 2332,
-      "sha256": "9b13a994c5c3cab93e75fada44316eff75b78e06bc2364c2d7268576a7171090"
+      "bytes": 2328,
+      "sha256": "c3d8cec586d26b566f1f82a2a28d9a3e5fc557482ebe40b5e24ed23f1a34da48"
     },
     {
       "path": "en/models/Tanvir106/TokenCal-Q1-Research/index.html",
-      "bytes": 2572,
-      "sha256": "ed921df2e5ae3638e373fec4ff6b1dcdeba0930a319a62c38886cd78774db7bf"
+      "bytes": 2568,
+      "sha256": "f7b2f517093c5870e5ee66c8ba0fbe6f697fa35a59256273af28faf5e9eb1b05"
     },
     {
       "path": "en/models/Tencent-Hunyuan/IP-Adapter/27a0ef5fc396bdf7c2e087ce86d5345b037b8e0a/index.html",
-      "bytes": 12033,
-      "sha256": "f07f7446afcfea2c39ec78b7f6e9605e348f80524901e7bd6c870f3db257b9e4"
+      "bytes": 12029,
+      "sha256": "7d900149536f4cd35b01010f273a02add2f16cb191b71dee3efdbe65caa04438"
     },
     {
       "path": "en/models/Tencent-Hunyuan/IP-Adapter/index.html",
-      "bytes": 2623,
-      "sha256": "822476f6bde24e7b77ae0efcc9debe89e1a28584a57092f2715c7ac8794758c2"
+      "bytes": 2619,
+      "sha256": "d66a24d7214df4b71fb5a8bedad84eb67de0ca5147eda5af86e417d2bdad95c3"
     },
     {
       "path": "en/models/Tencent-Hunyuan/TensorRT-libs/c2fa3082150ba2513c304fc0ff9e87c48a51f5ba/index.html",
-      "bytes": 6745,
-      "sha256": "bab50e63b2c8dc990c14fde33f316a0c09cfadb0b110f66379620f2b29895b29"
+      "bytes": 6741,
+      "sha256": "db682fb216f0bce6f8ad5cdd9ddeaaf641bfc0b101ec47a95ec86dd1b53ed50b"
     },
     {
       "path": "en/models/Tencent-Hunyuan/TensorRT-libs/index.html",
-      "bytes": 2635,
-      "sha256": "226d4ab67c04b90152e44d22fc47a5eda4a077813228dc033c26079d780c59ea"
+      "bytes": 2631,
+      "sha256": "9bc50de9d01f7c4a3de593d33c18ab10ff50ff7a33f89a0a6a4d6612730815c8"
     },
     {
       "path": "en/models/Vxtzq/Crowd-v1.5/e6b42ff81c78e9cf842d077a5cf0e828a3988396/index.html",
-      "bytes": 8455,
-      "sha256": "db03d8f2db6d37def8de216fe8c74376a700c39bc24c2c2cf54b344734c30bc7"
+      "bytes": 8451,
+      "sha256": "3bb63d5985e02840ccbdde114d3fd63c8b52ff7afcd52116275f48d733079302"
     },
     {
       "path": "en/models/Vxtzq/Crowd-v1.5/index.html",
-      "bytes": 2583,
-      "sha256": "35e83408b0bef9993813f0308dd3a2dfe44765ec2298d539521a8ea137d54588"
+      "bytes": 2579,
+      "sha256": "ae8ae6871ab1ad266974d1829d626d00edcdf91701487e886d2c2635b2dfb0eb"
     },
     {
       "path": "en/models/XiaomiMiMo/MiMo-VL-7B-SFT-GGUF/b7975f21411187753b237c03e847b04c08d68009/index.html",
-      "bytes": 8309,
-      "sha256": "a0f48e08a3a61e3f0519d26a66a2169f994c9a8eecb805ada6293368f1f2e5d0"
+      "bytes": 8305,
+      "sha256": "e1c600e1d943892a1470e7769b0e6aa60f02083147fc6ae17da09684382a4812"
     },
     {
       "path": "en/models/XiaomiMiMo/MiMo-VL-7B-SFT-GGUF/index.html",
-      "bytes": 2639,
-      "sha256": "996e3a3542e1439092fe59504b4b7d63567cb2f6d9abc3480b1554c7f5206bba"
+      "bytes": 2635,
+      "sha256": "d82712344dbbd6d66af6f30175debf83331e6dbbfac80b47921f0c446499ac13"
     },
     {
       "path": "en/models/XiaomiMiMo/MiMo-VL-7B-SFT/83c70f8af034b51c351d3ed16cabbca43b40f71c/index.html",
-      "bytes": 6837,
-      "sha256": "84f94b1bf5649f3be337b2737690ef2818eb2864fa70f38a840b982503cdc2e9"
+      "bytes": 6833,
+      "sha256": "2660417c1212ae8a34c913958f9c8ea1e05dd480c939e52c1830a323ebc44c1b"
     },
     {
       "path": "en/models/XiaomiMiMo/MiMo-VL-7B-SFT/index.html",
-      "bytes": 2619,
-      "sha256": "d68b94a20007893da284ea2a3968431173a2bc0e3b996f7b1cd01ee47183d3b3"
+      "bytes": 2615,
+      "sha256": "d89a4ac231333df69aa7ac68b6f37ff402cf557327fa109acc9d1713d57d777f"
     },
     {
       "path": "en/models/YTan2000/Qwen4.0-35B-A3B-TQ/5dbe86d2d8ae713f57995aefd20025674fe7e10e/index.html",
-      "bytes": 6842,
-      "sha256": "e08fe6a68445e6fd6567940c3cf1eef67ca5d615793a8da54f0e62d28fa603c4"
+      "bytes": 6838,
+      "sha256": "1889d24f3f204f55fc572755db5825fda94056741b84b65011f8c002e488aa3e"
     },
     {
       "path": "en/models/YTan2000/Qwen4.0-35B-A3B-TQ/index.html",
-      "bytes": 2627,
-      "sha256": "bb48a989e9bc9f99157c8b23c809f31b228f09284ab179664a7169b6cb70924b"
+      "bytes": 2623,
+      "sha256": "b25a270f2942e427072b603d19d9c203f509dfd496cd2af920049781bec7b5bc"
     },
     {
       "path": "en/models/allenai/OLMo-2-1124-7B-Instruct/470b1fba1ae01581f270116362ee4aa1b97f4c84/index.html",
-      "bytes": 6131,
-      "sha256": "d187adae9bc418505de58d8a5caf0138acb8f8f61f53b1830c50e38dd5378abb"
+      "bytes": 6127,
+      "sha256": "957a61a4128436d43a9628334312913a7af5d9403b63c34c4084ea15cbb76aba"
     },
     {
       "path": "en/models/allenai/OLMo-2-1124-7B-Instruct/index.html",
-      "bytes": 2643,
-      "sha256": "c2ee947f09f8b6b4afce2ae24953d9185b14c29d638f1f82f7f7fa56db720898"
+      "bytes": 2639,
+      "sha256": "ef7456228503388f97e3f4abd3b9b014ab29585770ccf93c6667f0d7edcb2136"
     },
     {
       "path": "en/models/barozp/Qwen4-29B-A3B-Pruned-GGUF/71883e2385a50994c3ae35ba05750faafc64b943/index.html",
-      "bytes": 18037,
-      "sha256": "1b6cccff94b2533ffe3242d759e1b1e5663fceb446d4247d5a93ad849461e4c1"
+      "bytes": 18033,
+      "sha256": "696a8081037d904b317c54b8b4b31c13d74a7189df42d11df74337684ec788a4"
     },
     {
       "path": "en/models/barozp/Qwen4-29B-A3B-Pruned-GGUF/index.html",
-      "bytes": 2647,
-      "sha256": "dbafdebec3069143b7cefba8a3395e0536bb4f07f6fcbddc43564d0534f93d02"
+      "bytes": 2643,
+      "sha256": "b7ab750641322cb0bc00f905db027a6fa6faf054ae1cfc4526f429c03801a039"
     },
     {
       "path": "en/models/biggestlocal/hycean12B/a5242d7743fff668f00468075b8f16259e2a1cb6/index.html",
-      "bytes": 7139,
-      "sha256": "d9670b9e00d6476315f33a71d951ec230e10615ab6c41dc51f06766bcf02f32b"
+      "bytes": 7135,
+      "sha256": "13aa512d5f549fee2af709a437e7e96d9da142668b2b2dcace3c3cbf71647a63"
     },
     {
       "path": "en/models/biggestlocal/hycean12B/index.html",
-      "bytes": 2607,
-      "sha256": "3163294bb73950f5bfa66d4bc05fb38ae471799756f189a2429f906c99b7084b"
+      "bytes": 2603,
+      "sha256": "91b8ff2d0bffe51bb925d2262c527219c693a606f9691d7d3f43a162c44c9457"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/916b56a44061fd5cd7d6a8fb632557ed4f724f60/index.html",
-      "bytes": 5648,
-      "sha256": "c807de32a01b1e57845dd727665d5c9d2c3441fc3f7e6c2127d1cf363d2fd773"
+      "bytes": 5644,
+      "sha256": "fc3ce99e413779f00efd5b817065ac8ce1d6f202ad8117ed53420bd85b9c2b84"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/index.html",
-      "bytes": 2675,
-      "sha256": "72403430e72f283bfc8e989716bf1b22e355843c0da47c0aa752e8d62a98b2b7"
+      "bytes": 2671,
+      "sha256": "69a218ca402b88fd8f8e1f26fdfb80e0656aa92abcffaba48c48e96ea8ffbcce"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-R1/56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad/index.html",
-      "bytes": 71854,
-      "sha256": "4e856796f7fddcd69b9af1214db5ab013a7b6248c808ab9a76769adc8f0eef9b"
+      "bytes": 71850,
+      "sha256": "50c970e693089ec80bd4fad73ce4d9be5b8c6b05bb91bb7fdfc366fe805f5a9e"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-R1/index.html",
-      "bytes": 2947,
-      "sha256": "c55765bff45902da195a2213fbb020714d4dc9c01fec354f927359a31ab59ab9"
+      "bytes": 2943,
+      "sha256": "3d7568fd0db1f09c6da5a83f394a5871e4459f64204899c8079f2321fd75a5ca"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/6821d6ad3681a4b137b066b76094fa82ebd0a380/index.html",
-      "bytes": 27710,
-      "sha256": "7c9e4c199408fe7e09441dc83e4e95112d067f00c51d51573eaf90fcb94ce70d"
+      "bytes": 27706,
+      "sha256": "69b6755ec344ed29e833f4bf547a973890e048326c18e068ee42a091c57a3a6f"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/index.html",
-      "bytes": 2679,
-      "sha256": "759bd3a9e016ef7e8461790c46e72086b38f4e110bda6e5531dbe7cb55cd76e0"
+      "bytes": 2675,
+      "sha256": "7f0aac90cc8e0c9e2fb6b4d23f441094a2adcd3ed007b4e11458b27cc5141c59"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-V4.1-Flash-1017/08c8657f02291e11b6f6b63e0e16014f8e748518/index.html",
-      "bytes": 27697,
-      "sha256": "bcd0f2a9708730b26581328645415240cf2d04b4f63c49d7dac691e1e4bc4013"
+      "bytes": 27693,
+      "sha256": "c7e2f2e0fa0c7589a0cc5905f566298f315576b723f243b7f1333a1f84208e3b"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-V4.1-Flash-1017/index.html",
-      "bytes": 2663,
-      "sha256": "b2b3446899db296d284baaadf64f724ab508068326751d40b92590b23fccf22f"
+      "bytes": 2659,
+      "sha256": "9fb3e3aca954d3a1636e653c09699dbbfc5828a8d550986ba8b22f3ec64df56b"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-V4.1-Flash/314113f8a7dadb388215396ba5fbee2c610a04d6/index.html",
-      "bytes": 29201,
-      "sha256": "3f0115652252849165567f20e6e558eaea1cfca7c59d0ecc72bed9014902079a"
+      "bytes": 29197,
+      "sha256": "e5820c805f7764e4da00effea1e535d96c6c6aa42e1b9c9c29037c80214cfe2e"
     },
     {
       "path": "en/models/deepseek-ai/DeepSeek-V4.1-Flash/index.html",
-      "bytes": 2643,
-      "sha256": "4c58caccad0c83b9b32cf15f5ca35d7f04a1429646761ab9b62d7274248b33f4"
+      "bytes": 2639,
+      "sha256": "6f259b21827601e3ba527553743b22391ea196763285c68ead5f387367cef472"
     },
     {
       "path": "en/models/dronefreak/OpenSTL-weather_uv10_simvp_uniformer_cos_ep50/83d3295c3c3070cdea0a75682105a99c65d9452e/index.html",
-      "bytes": 5699,
-      "sha256": "faa49f287ba10bd2782c7105b01e5872464b17f7219b3b248810bcc7e77fd1a3"
+      "bytes": 5695,
+      "sha256": "530f9bf4ac842028965c2dae505271b528ba71c325f0aa3eeabed4105c93c153"
     },
     {
       "path": "en/models/dronefreak/OpenSTL-weather_uv10_simvp_uniformer_cos_ep50/index.html",
-      "bytes": 2743,
-      "sha256": "a3248152d78f1e2f1d4f48d127e3e30b8c4ba59e1d7968e57f9f7440986dd022"
+      "bytes": 2739,
+      "sha256": "60c1f81702aaa42b9fd88f1fcec71db62dba2b6e3901663cad0a72a72de66234"
     },
     {
       "path": "en/models/huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF/6d8e0e402357e249dca44ff401f6aac1a0bda256/index.html",
-      "bytes": 50099,
-      "sha256": "40a6125c5385552faff5b5d5988cba23c82c43b69055000aa090d0b42fba8875"
+      "bytes": 50095,
+      "sha256": "d8a8ec215aab68729a807efb6f7339de93daedb8d45e591b59ee158101a9e106"
     },
     {
       "path": "en/models/huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF/index.html",
-      "bytes": 2711,
-      "sha256": "d63b6b23227613f323e0995582991187f985e603aeb5f308f64e8de6cfdf40db"
+      "bytes": 2707,
+      "sha256": "1c854090496c8ccc42f191061e6c00bba5670eab7bf22ae08dae16be0c9a1752"
     },
     {
       "path": "en/models/huihui-ai/Huihui-Inkling-2-Mini-abliterated/8a94bbc9ab5eed56161a4e0e8e13880408b16a76/index.html",
-      "bytes": 6150,
-      "sha256": "d1884e06e6d5b39f4515ee7d51366a7e827abf65503ada183d2aaa93f76aacb7"
+      "bytes": 6146,
+      "sha256": "854c83de7a453d9760985bb3cb7be448a48664e5ec10647a22ab3e57e7d1ecd5"
     },
     {
       "path": "en/models/huihui-ai/Huihui-Inkling-2-Mini-abliterated/index.html",
-      "bytes": 2691,
-      "sha256": "fcd33d76fb3865a28d48769efbad7845fe0f7a1b2d33c10d64720413cf7a4d01"
+      "bytes": 2687,
+      "sha256": "6a0b46d5a7595b85df33ebfc651bce79a5ee479abaa6af9daa970a54e0f4a750"
     },
     {
       "path": "en/models/ibm-granite/granite-3.3-2b-instruct/707f574c62054322f6b5b04b6d075f0a8f05e0f0/index.html",
-      "bytes": 5836,
-      "sha256": "116a6e7aa22fd1bb38172e9d1b5a93cab7b468853cf705a69e09bb50cbc3e690"
+      "bytes": 5832,
+      "sha256": "4c4573055901a7eafec3a2ba9f59f35bc803ab3c373dfdf03b9a7c7b1c0eb3c8"
     },
     {
       "path": "en/models/ibm-granite/granite-3.3-2b-instruct/index.html",
-      "bytes": 2659,
-      "sha256": "25fb241b768edf21fbe2bc3940b04724c0182ae03f33aab30e9fbf20f529832c"
+      "bytes": 2655,
+      "sha256": "f714921e002c7bd068292f4fe676d51525343700a7bb1007213b31db5fcad8af"
     },
     {
       "path": "en/models/manateelazycat/Qwen4-35B-A3B-Runtime/5487b9d46a029ca9e76367fdb12f54e2ec48b2ac/index.html",
-      "bytes": 6490,
-      "sha256": "863abd47f78f530f10d21957a1a6ffc351758a924b37ab223ce032f390b1dc9a"
+      "bytes": 6486,
+      "sha256": "88a8797beb0915504269070f2a7d07a8379224463b401154fbde831894037817"
     },
     {
       "path": "en/models/manateelazycat/Qwen4-35B-A3B-Runtime/index.html",
-      "bytes": 2663,
-      "sha256": "c6649c381da1c91fc8a93ba4eac2b0cca536f36a9fe787d1a813ad8c37c39565"
+      "bytes": 2659,
+      "sha256": "9091a6e304281dc99aca37be049b47cdc692e7cbc103b238378c4171db6f1e29"
     },
     {
       "path": "en/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/index.html",
-      "bytes": 6828,
-      "sha256": "0d19bad92b08ceffb30d77cb7000371f5d310ec50a311902dee2b7b95edc22ea"
+      "bytes": 6824,
+      "sha256": "633520977efd128959f9c0b040f5d0346151855253d4ea73062b85f4ec3ca9d7"
     },
     {
       "path": "en/models/microsoft/Phi-3-mini-4k-instruct/index.html",
-      "bytes": 2647,
-      "sha256": "e6febd877de1efaf2236ea0e0704cea27de047f61053556b7073abb3a40d5ed9"
+      "bytes": 2643,
+      "sha256": "2d9221571cfa5f957dcec5094f2219080ceaa0db5ad5605f4b8b2fe02e2e2616"
     },
     {
       "path": "en/models/mistralai/Mistral-7B-Instruct-v0.3/c170c708c41dac9275d15a8fff4eca08d52bab71/index.html",
-      "bytes": 6933,
-      "sha256": "237a12fe1911d16ffac0b332d40f1c9a99c166525a890f8db15c0edc06f4b8dc"
+      "bytes": 6929,
+      "sha256": "9fe43fc8c43f119a749cc8eba68eb34f3aede65444c9474f03d65b0439dab09c"
     },
     {
       "path": "en/models/mistralai/Mistral-7B-Instruct-v0.3/index.html",
-      "bytes": 2655,
-      "sha256": "ae85ca97408f5aba0053b543f6787bd58f2a08e1851fe3765543d4fd3618bb83"
+      "bytes": 2651,
+      "sha256": "848bcb11d4d4e42515134967b156b57941361306ebefae29dc47a4cfe71d37cd"
     },
     {
       "path": "en/models/moonshotai/Kimi-K3.1-Pro/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/index.html",
-      "bytes": 45365,
-      "sha256": "f9bb9a349e0876e162fa2a2ace5f773dee18811578ee5c17b301da0deb276642"
+      "bytes": 45361,
+      "sha256": "036fb75ae2daf77536d53aea18d4df15f174ca00d210dc4fc38572f4dff61d30"
     },
     {
       "path": "en/models/moonshotai/Kimi-K3.1-Pro/index.html",
-      "bytes": 2615,
-      "sha256": "48f7813c4214db44f8924a8ee9b86bad7c8d49e3389a6a28037e5175083c25da"
+      "bytes": 2611,
+      "sha256": "83e09521170adca30a867d7e6d5be9a32b008b6bfd7a8e4d15e7a63afd7af7e5"
     },
     {
       "path": "en/models/moonshotai/Kimi-K3/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/index.html",
-      "bytes": 46128,
-      "sha256": "04f9aa42f218760d4211366560ac1e1b8c5a748a41c08bfeb0bdbfaf122d26c0"
+      "bytes": 46124,
+      "sha256": "e5f1f1d22410cb22f29c1d38452fc2b3b7c643dd9f35aa34dcecfcb46db4fd1e"
     },
     {
       "path": "en/models/moonshotai/Kimi-K3/index.html",
-      "bytes": 2591,
-      "sha256": "568935654731cb9ca9e17f4dab9c90780350d5164eb147be87c078ea9928fe15"
+      "bytes": 2587,
+      "sha256": "c483c982f3598fe9d1e4949965d7b51b863ab988617e7d1183b3516e6072cb24"
     },
     {
       "path": "en/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/c889ab03f31f12d73b74227bc56f3d3b22ac1fa6/index.html",
-      "bytes": 7421,
-      "sha256": "87f1f1be775e60dd860185db70674535b9d2ef472581ee5acf52e1be049a3804"
+      "bytes": 7417,
+      "sha256": "13b27c491e2d0014489f66867b202845a484c13f6fefab32960f9e77f662b3b2"
     },
     {
       "path": "en/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/index.html",
-      "bytes": 2699,
-      "sha256": "fc81cc81021fd7edbb8285f32ad9fce7f8f1048743dd3f41651fde8b422e094d"
+      "bytes": 2695,
+      "sha256": "0d974016e4f6e740ce585396037d59843d29cb391193bfdd1148011920fdb648"
     },
     {
       "path": "en/models/nvidia/Nemotron-3.5-Parse/b2df0e5fcedd292f502e92255d5d3db5b8070685/index.html",
-      "bytes": 34817,
-      "sha256": "1191e538df43133252b0ac2119f77ab474014c2758ad35f086fef6535b423b58"
+      "bytes": 34813,
+      "sha256": "226ee139431a73968bfc135dc409f787e516510f53385deaa7b64e0279f891d5"
     },
     {
       "path": "en/models/nvidia/Nemotron-3.5-Parse/index.html",
-      "bytes": 2619,
-      "sha256": "42b0c33f2007d058294fdf2c7a37294c7ac7285333347996e0bcc61bb1f6f627"
+      "bytes": 2615,
+      "sha256": "20ed15bb55b5e0b00f9271fa16b8d20e6ef031be074af7d992d9237eb2b42e95"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex25/2310bd08fb340f263c86407beff5270dfd2190c0/index.html",
-      "bytes": 171409,
-      "sha256": "59859ffe491bff4ef61abee6277f8f2abb9844e017d294d0e903af0b13a31cfd"
+      "bytes": 171405,
+      "sha256": "04c70366795b663c9691f4cd20cb05708a8601b9ec8756c20f7e30bac13c59e1"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex25/index.html",
-      "bytes": 2619,
-      "sha256": "6ffb173a0880689f5448330e3150ddd4dcd18bc047a3944ce79baba9aa58d8af"
+      "bytes": 2615,
+      "sha256": "9eb98f38eae99918257d357a84935c30a970f71f539fff877693d2374c00a210"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex32/0fcdb42a15e0d5b064e89419684ad2a399e07501/index.html",
-      "bytes": 252654,
-      "sha256": "c4712b6d1389e7a1421486ab2455a4a7ef8603b679385648ec452f495ae57d97"
+      "bytes": 252650,
+      "sha256": "fee1830e2bf6dc13d2a01493a5d7dfb853519695cfb1c92e3178ff02d3859739"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex32/index.html",
-      "bytes": 2619,
-      "sha256": "75a72f625607f278c817e389bccd484577bc97853fc1537d215eb2bcb49cb1c6"
+      "bytes": 2615,
+      "sha256": "dec21d81baf9f5864753842479fe7f3a0dca5e9efb448cd22201c376ab3a82f3"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex34/54e8adba96a48840d068d7688491c3bf8a01a76e/index.html",
-      "bytes": 303714,
-      "sha256": "c5db27107f8ad4665c11dd9360267ff1cb85033b16f03c26d262cb5782ef577b"
+      "bytes": 303710,
+      "sha256": "cde9480bf5311b70e135fed31e52780c7de965dee1e3fa5f47020a0b7a0ca100"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex34/index.html",
-      "bytes": 2619,
-      "sha256": "aff653b8df93483bec4eef90f59b908c26731e77ef252f7f895c4ca632d2a800"
+      "bytes": 2615,
+      "sha256": "b496babf936bd1545b2dcf4283e887c1970dfd304b716c216ba867fb3568b5be"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex35/89537731d5f3c45dc0ab2494b16f262f47486444/index.html",
-      "bytes": 254127,
-      "sha256": "23ae7d142d93e4c9c38d3fd874888bb71d532db8a3154620dda8bd6d8407df8b"
+      "bytes": 254123,
+      "sha256": "ff341ffb86fc8954651c554d89006a71bc1b2299fc2beb33c5fe071e6fa379e4"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex35/ceb7c280db52319e1ac0e47dc10b267fd90df389/index.html",
-      "bytes": 278589,
-      "sha256": "3719ae635f8d847101dff9fea7a4a3fc63ead418ff640e0756a23f9da925c204"
+      "bytes": 278585,
+      "sha256": "130c05c7a1a803632f7ef6549be694d1ea5b322c91e2ff6a0728dfb8a85093b4"
     },
     {
       "path": "en/models/ood-lab/cl-relay-dtn-ex35/index.html",
-      "bytes": 3186,
-      "sha256": "8eadb92a158e589e3d5ee12fbefc0ab7ba407e826bbde8c8f0db836c7032e6aa"
+      "bytes": 3182,
+      "sha256": "aac3b1fb9ad3e9151727d2a8c9912dd119d7edceadff4f320db65cf77eaef795"
     },
     {
       "path": "en/models/tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1/02fa9952f7db86cdba4e344ec9ec355b6290bd05/index.html",
-      "bytes": 6401,
-      "sha256": "8380efd01f6fc58d8e4e0eae098631961204bf72c097413212f4a62c996b3cc5"
+      "bytes": 6397,
+      "sha256": "208890ec42754bbffdcf7f86bc8cf86db29e4a7b85f565d9f8a4c6bce6354be6"
     },
     {
       "path": "en/models/tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1/index.html",
-      "bytes": 2679,
-      "sha256": "0b2d1e3744d6736f32aa4b564e3705c9aa36a999b681de15ec3e566c4217cc66"
+      "bytes": 2675,
+      "sha256": "a518678ecd77e31f757696200401b43ed0aa4e4e5f5f8f7cbd62523781c2d3fd"
     },
     {
       "path": "en/models/tencent/Hy-Embodied-Apexio-1.0-s-umt5/8dae4c772ce742ce59bcd1dea5df3c5c1e027e22/index.html",
-      "bytes": 7044,
-      "sha256": "ce841c999504809cde56fcf8fcca655a0a7bfb155a80b09cdd4d5bfadd39f90d"
+      "bytes": 7040,
+      "sha256": "d7204165c8dd81bb7514d228e55442b51c2d54e9cc22f33920878e69b00ad93a"
     },
     {
       "path": "en/models/tencent/Hy-Embodied-Apexio-1.0-s-umt5/index.html",
-      "bytes": 2667,
-      "sha256": "779c0cffcd6ffc7a4d28a7cb3a936f64e3afb7b2f6ff05aedfb24c4541fafd18"
+      "bytes": 2663,
+      "sha256": "f999a4102e75e2975b3c77ef2490642fc4fd29912c628696e1cdf84557fc7a38"
     },
     {
       "path": "en/models/theGodhead/botmu/47184e3fd70297a6f8789f401e270fa45ac962c0/index.html",
-      "bytes": 8867,
-      "sha256": "34b336484c72f542794784ad84ac40087b81827c577727e03c03a8bdd56ba320"
+      "bytes": 8863,
+      "sha256": "aab4e0c3d9089ef2378fd0a71484c87744a5be127f01321cb2b59718835a74d2"
     },
     {
       "path": "en/models/theGodhead/botmu/index.html",
-      "bytes": 2583,
-      "sha256": "c1f333b6bd2a767b0d4ee17c7104cfee8a44cc8498665374bdb43eaec07005a1"
+      "bytes": 2579,
+      "sha256": "57c3adcf8a65a993d6f08f7f192b1e8ee41527658545bba0460459f5d1911980"
     },
     {
       "path": "en/models/unsloth/Qwen4-35B-A3B-GGUF/85a51187d937d87d799be9a10fa30732ee31432c/index.html",
-      "bytes": 80839,
-      "sha256": "afc2a75e33bd3994eb613cf538ae4b2b2a7b26229583f3522cc01471cc906e88"
+      "bytes": 80835,
+      "sha256": "8274416a1a9ae623606b82c4b785b0e61b9c98b5eb2232291ddbfd16199c64ff"
     },
     {
       "path": "en/models/unsloth/Qwen4-35B-A3B-GGUF/index.html",
-      "bytes": 2623,
-      "sha256": "e63d0fbbf2b5ea138e583678bbdcee1714ed9dc8ebc21301d1224c4b30f986e0"
+      "bytes": 2619,
+      "sha256": "b18a1c62b26fa3ac6642b2b35068a902b87ea39ec8fa79e8964804040fff0867"
     },
     {
       "path": "en/models/unsloth/Qwen4-35B-A3B-MLX-4bit/a24adf00bacd9ff46c46471bc98c6985fca48b9d/index.html",
-      "bytes": 9089,
-      "sha256": "0892e1a2a39319d8d38d10701b7d96fd1c58589c663c3389995e25834fe2de16"
+      "bytes": 9085,
+      "sha256": "acf96cb1843333f7f0ec649906bf4046b56aafc7b130be50275c64e3bf9a1259"
     },
     {
       "path": "en/models/unsloth/Qwen4-35B-A3B-MLX-4bit/index.html",
-      "bytes": 2639,
-      "sha256": "dedff7574ab690522fedc7bf399178914d837e52c70aec439d0fc525470a8014"
+      "bytes": 2635,
+      "sha256": "8d652255d1269923ed04e40097b82efdfe45469751b7667a4e66ccaeb6357780"
     },
     {
       "path": "en/models/zai-org/GLM-5.3-BF16/abf42e6c0e53bc29a875511301e7b7fcd220315b/index.html",
-      "bytes": 119837,
-      "sha256": "2b316d13c2a96e03c9b99432d776506f5bc49843ee1a89ec9ec09c77cbd03119"
+      "bytes": 119833,
+      "sha256": "2be2fc7e3c5c5d7a231870d1fbb28443393c8041ad45d95768657a6e7812f63b"
     },
     {
       "path": "en/models/zai-org/GLM-5.3-BF16/index.html",
-      "bytes": 2599,
-      "sha256": "75d96071d7b5c9e35af60adfc5ce743cd32a986784de5a23d53b88319bf70150"
+      "bytes": 2595,
+      "sha256": "7950676a75385b861cae1c5e5ecff3992971ddafb40fc9eefa70e21c25119376"
     },
     {
       "path": "en/models/zai-org/GLM-5.3-Flash-BF16/f9fed3bbc82291073373d67452e9f25317ef7577/index.html",
-      "bytes": 54027,
-      "sha256": "6670650901e9ac287b3abfe0c7c0f1d8f08c50466256cb27006e52c160bcd4a8"
+      "bytes": 54023,
+      "sha256": "282fd52c0d3427760cbd0aae4487ae202911e125352c94f054b4a187dd12c917"
     },
     {
       "path": "en/models/zai-org/GLM-5.3-Flash-BF16/index.html",
-      "bytes": 2623,
-      "sha256": "24f0397cd50e7fea2031fbc8d65186486abb0357b994a1a5b8ab2c3324da8500"
+      "bytes": 2619,
+      "sha256": "2db7c7583b95996197e88d002b5ffa04dbebe16398c39432520ccce36d49c66f"
     },
     {
       "path": "index.html",
-      "bytes": 14804,
-      "sha256": "72c05bd53343ca48b7c9b95cec9fc5724853d8582bb960c579a852d198e2de45"
+      "bytes": 14800,
+      "sha256": "7ce46db6d01e528498ed027601e7a388579e7e59ba5cfb5a29972f3ac7b2459b"
     },
     {
       "path": "models/8q0sb/kokoro-multilingual-one-voice/acfb8d0d917786c8b49f818c7275c9a4971ddd2f/index.html",
-      "bytes": 119466,
-      "sha256": "7a295426c89178460445f57fea461564d02a738998dd37aac3486af6bfaa3a8b"
+      "bytes": 119462,
+      "sha256": "a91c33ccdfb637e10d84d94911af7c7a2df29182f46b5b7e081fe6e734d0cccb"
     },
     {
       "path": "models/8q0sb/kokoro-multilingual-one-voice/index.html",
-      "bytes": 2718,
-      "sha256": "668931ae190c24b28a76aad1a989118e3f5dc349a1dda9a173dfe3c02b55c062"
+      "bytes": 2714,
+      "sha256": "119ef260911e19caccf9bd1d6c3a77ff0b1d6c635b01baa59c6e02138df552a6"
     },
     {
       "path": "models/ASDASD12321WSX/MyAwesomeModel-TestRepo/a8b31742dc0d71f4f31c9123596539a7dbea29cd/index.html",
-      "bytes": 4785,
-      "sha256": "e24e99dbba6cc5592490352844a9dd9eb8d9fa057a49b7ac64435466e4d867b6"
+      "bytes": 4781,
+      "sha256": "a0d551a6dc10c63a16c8c78405f1b56083d072dc42fda393cdcc18090a3e2196"
     },
     {
       "path": "models/ASDASD12321WSX/MyAwesomeModel-TestRepo/index.html",
-      "bytes": 2730,
-      "sha256": "a70d0b47b786dd9d79ab1a616ed41f76d5bb164625dfdd672d9271faed280423"
+      "bytes": 2726,
+      "sha256": "b9e46c6f02b2b0797d2ef4966478a3afa8f1ca32e7a6a68080a1e1144cee0937"
     },
     {
       "path": "models/Arko007/Zenyx-V3-Base/79c601d8a8329c002bad80b2bc86adf9eb437212/index.html",
-      "bytes": 94184,
-      "sha256": "22ac04d4b020f8e1e75db6ccdf30e7f4cdf53622b1f3b3f89354a0305dda5ec7"
+      "bytes": 94180,
+      "sha256": "fa5126e750374eaa8ffceefbd48f1ec21e88f53a31b1e55b94a251bad97e7f47"
     },
     {
       "path": "models/Arko007/Zenyx-V3-Base/index.html",
-      "bytes": 2662,
-      "sha256": "a9e81d51ab06162913077a6fe76070ac413ced055a660f6af3fb9b38becdd851"
+      "bytes": 2658,
+      "sha256": "3f648ad98034be69ccd1b90ad445dc1b5d86f28703a1c04c85c2962da2370767"
     },
     {
       "path": "models/AtomicChat/Qwen4-35B-A3B-GGUF/10a32931bc6fe77cd89b8f1bb2cb930dc9c1dd23/index.html",
-      "bytes": 69426,
-      "sha256": "664feb60caa34c25a4871895007c5456de5f97cd7938a0c6697270949168a70b"
+      "bytes": 69422,
+      "sha256": "94ac77e5c685c3c7b2859783dade8a60f40865e7d82fdb38c3e0f1ba7e2a36a4"
     },
     {
       "path": "models/AtomicChat/Qwen4-35B-A3B-GGUF/index.html",
-      "bytes": 2694,
-      "sha256": "35018c89788a441587df75c73b0d0814d87ee1679ec232180f97ffbcd462f11b"
+      "bytes": 2690,
+      "sha256": "2c7837e50077acb5f303054af0ab822118cca28b11e3dc74317b1f920a0a379e"
     },
     {
       "path": "models/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/cad1f6be6a0dfaf5fa1fbdd47b2f7a18dd547681/index.html",
-      "bytes": 29402,
-      "sha256": "dfe7259ace681ec2dbb7c0172b004706b87b09f0183ea2396ea2a704ad9dc965"
+      "bytes": 29398,
+      "sha256": "0281fdf83bc46b272b152300ddcf67ebe8ed35ef64485ca5af83844009349709"
     },
     {
       "path": "models/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/index.html",
-      "bytes": 2738,
-      "sha256": "be2bf50b7df1a9d112975a2b2f8b519157fe0a5c3ed5dabdcf3f7be25644681a"
+      "bytes": 2734,
+      "sha256": "df41189fbc49728ed4f7f7883675f12235849e10f8ed32b361f0c7d69b361fc6"
     },
     {
       "path": "models/CertEdge/whisper-base.en-onnx/f6f69b670dc06eb7b7032bc1f6d69bea93a33753/index.html",
-      "bytes": 6976,
-      "sha256": "5cc6c1784f13111917b4f8a59889a3f561ab62500127590f11c5602c3fd63617"
+      "bytes": 6972,
+      "sha256": "7890d71d0a9c42d86f808d4bbf1333ab5008818cb07b484d24d7487e93a4af59"
     },
     {
       "path": "models/CertEdge/whisper-base.en-onnx/index.html",
-      "bytes": 2694,
-      "sha256": "1eed8f8b2cc12153b160644fbac9fa754644900311c54a7b7184b891498b4de3"
+      "bytes": 2690,
+      "sha256": "fb7cd5481558146d20fba28c90df510ea23bc4d2fc13e743ff362c4b5f682fe9"
     },
     {
       "path": "models/Franklalalala/rudra-expiry-1129-soc-h0nacf/b3b3fc39cb50c7686a58c5d51493fcd081ac8234/index.html",
-      "bytes": 105681,
-      "sha256": "f10507800c8c788c5332241ee2d139d80fc0f2b762a1786339a88138d118d119"
+      "bytes": 105677,
+      "sha256": "51823ca43b432668f0f5c420ddafdc04b8854a5ac0ae34c1f37089a0e42367e8"
     },
     {
       "path": "models/Franklalalala/rudra-expiry-1129-soc-h0nacf/index.html",
-      "bytes": 2746,
-      "sha256": "d9e7dee02b971c365dc2815f9fc33b66b9fc495933785e2abbbc1b93138c8794"
+      "bytes": 2742,
+      "sha256": "d6fbea5caf8b834bc287307392cf499ee4ea61cf511ba48701f540884f0d1c87"
     },
     {
       "path": "models/HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP/9654466e82d83f5ebfe1518a369bc5900873abb1/index.html",
-      "bytes": 10983,
-      "sha256": "b64d9c7f1583b511aebaa5db36105e8af30944491cc180fc712701b7500f22fa"
+      "bytes": 10979,
+      "sha256": "d36e010d8c46020e63a7c2311bd28c6cbef53c5db0299f2e15b41c62f323b00b"
     },
     {
       "path": "models/HauhauCS/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP/index.html",
-      "bytes": 2802,
-      "sha256": "3abc46eda2e7aecf6bcb899eadd6c2c7616cd361dcb95d625a524ff57e2bcae7"
+      "bytes": 2798,
+      "sha256": "57cb0d9c42ffbf076a6b888abdbaffc4ec725f24c22305385bb31011c450f83f"
     },
     {
       "path": "models/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/993a5971fda8f30dd1b7eb2654792ba4415c7460/index.html",
-      "bytes": 30897,
-      "sha256": "a8e0d9647df1a34abae46464f85cb9ba5d235bb06b59d8a488281527250cb43a"
+      "bytes": 30893,
+      "sha256": "991b30db59315a57a7134eeabc5780aef011a2054d54fba6fca6f37917ebe09b"
     },
     {
       "path": "models/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/index.html",
-      "bytes": 2818,
-      "sha256": "bbe4ec0e10ad55f6079a0abc7052062534f0b860540ccbee2708189dcb470a50"
+      "bytes": 2814,
+      "sha256": "7acfdfb82472b677d2c892867584214fa3e1b98bf3a39dc3ef6ea4e7549bbffd"
     },
     {
       "path": "models/HuggingFaceTB/SmolLM2-1.7B-Instruct/31b70e2e869a7173562077fd711b654946d38674/index.html",
-      "bytes": 11492,
-      "sha256": "b9cce1d5f8af3339b944c390d812bd7fedcdc595409a20f06ee8984cf55061d2"
+      "bytes": 11488,
+      "sha256": "f94d0b6ef15bc26689d0bb7eac313e3e64a2738c8f5853b49c39332bbc66353a"
     },
     {
       "path": "models/HuggingFaceTB/SmolLM2-1.7B-Instruct/index.html",
-      "bytes": 2718,
-      "sha256": "5ec3ef2c004515ae9c0e628cd9ed9bedc13072d7cbadd2f3c52fedfc18f6c5da"
+      "bytes": 2714,
+      "sha256": "aaee325625ccd607500cfdd6619122dc2a8bc5a03610a9766b71a93f967100a6"
     },
     {
       "path": "models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/f0da1097633dd7c2f5733e4077cff861be122245/index.html",
-      "bytes": 20478,
-      "sha256": "cf6f4e74afa7746c5aa953f00671384fc2372d0fcda87f918ce755c480d3e2cc"
+      "bytes": 20474,
+      "sha256": "a3eaa1adce73584272b6df5fde8fc3a97093f337c7b65a7cf523375781a109df"
     },
     {
       "path": "models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/index.html",
-      "bytes": 2734,
-      "sha256": "793650fb9237c0a7d4704bd1c6bf8fff2f2d6a05c5d7c3a2f9556415292910c4"
+      "bytes": 2730,
+      "sha256": "f85c0684d38c33e045cbe77b930b6c531efa9351026a0dc57ca0ea6a2c013872"
     },
     {
       "path": "models/ISTA-DASLab/Kimi-K3-P48NVFP4-MoESQ/3d0777731c51b6771f3ecdac8b9862f28fea5e97/index.html",
-      "bytes": 47512,
-      "sha256": "b30418fc930edcd148f6426dee6e0b684fbe1d3b61776f915c34a407561c99ee"
+      "bytes": 47508,
+      "sha256": "c5173cf5bf743fd1956f625d051bf31e363da4bf2ff532f7fdfb977fca2832dc"
     },
     {
       "path": "models/ISTA-DASLab/Kimi-K3-P48NVFP4-MoESQ/index.html",
-      "bytes": 2714,
-      "sha256": "2f3c95634def3cdafd5bb9e173106fec80028670ba79229efa2475236d64e75a"
+      "bytes": 2710,
+      "sha256": "297189c9a42afea22a41720cdbdee34fe14870770fdc4533302d16cde4b57576"
     },
     {
       "path": "models/Miku-chan/JunhoDRIPPINV2/7f2ef54f0c0b0c86c8d8222a4c6e6beaee600673/index.html",
-      "bytes": 3324,
-      "sha256": "5f71ec3b3ec14121916bb5ad5fd59f412ebdcef1d108166472540aecc02b9403"
+      "bytes": 3320,
+      "sha256": "561892388a730df643bb70d57d26215e57def1c2dec5255d2f1dc72bfc8daa0e"
     },
     {
       "path": "models/Miku-chan/JunhoDRIPPINV2/index.html",
-      "bytes": 2674,
-      "sha256": "2b80af49c7a20d8ee58cea84b8c10a5b91ff8d97a1cb3c3b1a5f39a13fe8ddf7"
+      "bytes": 2670,
+      "sha256": "7f82ff48213132a6f22bd61859b653329781637c8001451ac6c687e45b97bfa3"
     },
     {
       "path": "models/Qwen/Qwen2.5-7B-Instruct-GGUF/bb5d59e06d9551d752d08b292a50eb208b07ab1f/index.html",
-      "bytes": 32232,
-      "sha256": "78b91e26df0938c14ae54a5c706338f858f95f47f7734826743bae246a805712"
+      "bytes": 32228,
+      "sha256": "c2d5256dcb81fc49952ef6cc2cc4f13115ef6241c15344b610e4ec562fda5b21"
     },
     {
       "path": "models/Qwen/Qwen2.5-7B-Instruct-GGUF/index.html",
-      "bytes": 2694,
-      "sha256": "d3878b85826618907f2309f7a144038b9c39d1a0381007406fb6276abb92f1e0"
+      "bytes": 2690,
+      "sha256": "47d5c415badd9a02367a55c6f30418cf17a52a1e6b71dbdd56ce1bd801140ab8"
     },
     {
       "path": "models/Qwen/Qwen2.5-7B/d149729398750b98c0af14eb82c78cfe92750796/index.html",
-      "bytes": 7429,
-      "sha256": "65a2a6510eac74993a40ba05e1d76d57e5fe55a9631e8ff95866c19d9a8806f7"
+      "bytes": 7425,
+      "sha256": "a2a2ebc6e25eb17fa451936e90b57855434a5aacf85c522cca7c593b69c43a82"
     },
     {
       "path": "models/Qwen/Qwen2.5-7B/index.html",
-      "bytes": 3328,
-      "sha256": "fb7d7daa84c0c3b1a750aa2993094108416ba3d439b8fd294e92a12e35c48fac"
+      "bytes": 3324,
+      "sha256": "3996bdc7b8faacaf6b05d79d162f1d91cd01bace42fab1fc2a6b2772c111252d"
     },
     {
       "path": "models/Qwen/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/index.html",
-      "bytes": 5623,
-      "sha256": "8055950fd6c3e702f606f3a3ddc01ac3bfbd7ea5ae02b2448458ee30c8c830dd"
+      "bytes": 5619,
+      "sha256": "e88e8550a3f99742097f0c121398bee9709dbabd154dc5c08aae9f001ae8c7e1"
     },
     {
       "path": "models/Qwen/Qwen3-0.6B/index.html",
-      "bytes": 2638,
-      "sha256": "1688e9bd9aaaf09b13e5a32f56c7c23579adadc0842f64658cf464e11ec0a8c7"
+      "bytes": 2634,
+      "sha256": "92215d28224cd890cc260ba2ec8952eb58f0aba28ffc506d367e74b5fc6e311f"
     },
     {
       "path": "models/Qwen/Qwen3-4B-Instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/index.html",
-      "bytes": 6649,
-      "sha256": "aa2c4d45042aaf31412f9b06f91867d4d0ecb7d9c325f8c30a6df55ecf7ffff6"
+      "bytes": 6645,
+      "sha256": "3bedbca9daf5043b180d7572c09581c53edb6a2a565272fe3854f0ede024d74d"
     },
     {
       "path": "models/Qwen/Qwen3-4B-Instruct-2507/index.html",
-      "bytes": 2686,
-      "sha256": "0c2f66d11113c7b54c585da4745ba1662079f507297bb0c642d56d72a83f3eda"
+      "bytes": 2682,
+      "sha256": "2ea5dfdc5fa15ccd49cfec641218fce9f1a6c54e759453972dc3889fb39e4397"
     },
     {
       "path": "models/Qwen/Qwen3.5-2B/15852e8c16360a2fea060d615a32b45270f8a8fc/index.html",
-      "bytes": 6322,
-      "sha256": "7adbfa1655e6e9e6312693e8e7cbb5f4b41c0a00bec543bf50f93642def68daf"
+      "bytes": 6318,
+      "sha256": "a1397a4812a12da7c071ab8d370f090d5e7decc627b59af736b9e76ca0ad2cb6"
     },
     {
       "path": "models/Qwen/Qwen3.5-2B/index.html",
-      "bytes": 2983,
-      "sha256": "4a57fc1abe2d0d412f1b0e395c27981f903813647196d93763791853ad185d7f"
+      "bytes": 2979,
+      "sha256": "d68bef0e670e5ebd56d605fee0144216cde9a6989cb77360ef7972e9ee00ada4"
     },
     {
       "path": "models/Qwen/Qwen4-35B-A3B-FP8/4d35041fcd017a5608bd83bb65388757919d029c/index.html",
-      "bytes": 21277,
-      "sha256": "f25a10f3919365ba37a76987bae5436ab83e863ad2b50e7417fbb943cde17a55"
+      "bytes": 21273,
+      "sha256": "123aae4b9c9765fd4619ba8ab75654b43eb0b97fe819caf57126dbcd67ab44f0"
     },
     {
       "path": "models/Qwen/Qwen4-35B-A3B-FP8/index.html",
-      "bytes": 2666,
-      "sha256": "f7a2fe4fb51970de8c89101920a7dbbff1d781a2fe49c85267361b43074b6bdf"
+      "bytes": 2662,
+      "sha256": "70bd023c5a34756138cd7b81f3912e965c8a56eaf28b47bc7b2c12dcf82994cb"
     },
     {
       "path": "models/Qwen/Qwen4-35B-A3B/849378c8db0d4537b7c6731738147378729d8920/index.html",
-      "bytes": 21263,
-      "sha256": "e956d089fda4c49eec38d1b0d75901eee0021a770259d400759997677323a541"
+      "bytes": 21259,
+      "sha256": "35d251a2d7b34d0632b7611561bebbc9286243ca2f78eb17038c7a406cc31e26"
     },
     {
       "path": "models/Qwen/Qwen4-35B-A3B/index.html",
-      "bytes": 2650,
-      "sha256": "48b3861c12141a902233de328da67ec795b93a2e77f9f594cbdc480cb437d230"
+      "bytes": 2646,
+      "sha256": "b148d96730ab66620124ed88b39f3311bb240c5d781a5c88ebf709c9db88d5bb"
     },
     {
       "path": "models/Tanvir106/TokenCal-Q1-Research/5d7a0190fb2e1bd920ffd5180155603f677d1741/index.html",
-      "bytes": 2401,
-      "sha256": "2c369c82c318d564c7ca309a3d71650ad13cf7a100e5f7e7961e2497241d3a62"
+      "bytes": 2397,
+      "sha256": "a19ee5e88189a0c6c98fbb9761783df518aaedf930d6210ad2287aace9edf1c3"
     },
     {
       "path": "models/Tanvir106/TokenCal-Q1-Research/index.html",
-      "bytes": 2623,
-      "sha256": "7183871fb52b773a4754b51291f25ccba23038111a523c1df93a2e2a9e423225"
+      "bytes": 2619,
+      "sha256": "93f367a0677bff4a75f97084294cce91fab65e00bac43ab266d8f0e98ba5dbdb"
     },
     {
       "path": "models/Tencent-Hunyuan/IP-Adapter/27a0ef5fc396bdf7c2e087ce86d5345b037b8e0a/index.html",
-      "bytes": 12672,
-      "sha256": "8432da2e33dbd2af90f127942f8febbd1bf317ac5cd1502ebc49e751b8499b73"
+      "bytes": 12668,
+      "sha256": "7213f975573135631f5280873c5215fa2931dfff8d4c3f7c5cbbc10bcec371b1"
     },
     {
       "path": "models/Tencent-Hunyuan/IP-Adapter/index.html",
-      "bytes": 2682,
-      "sha256": "38766d8a48e2308239097086793c9cc13decea99846f03b6a550e68d25b6b5f4"
+      "bytes": 2678,
+      "sha256": "96b9cf421ff1764d33e711b9a46b32d2e4dd80af94b1193122d6ef25594d40aa"
     },
     {
       "path": "models/Tencent-Hunyuan/TensorRT-libs/c2fa3082150ba2513c304fc0ff9e87c48a51f5ba/index.html",
-      "bytes": 7085,
-      "sha256": "2da61853cbb184de017b4109ccc8dd32211eafa77678d9926633d943080c1fa3"
+      "bytes": 7081,
+      "sha256": "ebfbe62f054c9af0f6da5162689c3dd4e03050545c61b266b769c22fce63ea70"
     },
     {
       "path": "models/Tencent-Hunyuan/TensorRT-libs/index.html",
-      "bytes": 2694,
-      "sha256": "d39d5c70a20b9e9933296783960271960f0a70f3c9d8942d2d993580c40c63c6"
+      "bytes": 2690,
+      "sha256": "58dbbc4640a8f724a51d54e7e677f3d6312daa826c76a46f6ac4638e19434990"
     },
     {
       "path": "models/Vxtzq/Crowd-v1.5/e6b42ff81c78e9cf842d077a5cf0e828a3988396/index.html",
-      "bytes": 8705,
-      "sha256": "cb5f0eaed585b66ded151627e7c54ed87885a2557357f4e20479eed54e755073"
+      "bytes": 8701,
+      "sha256": "5a528571b5e3ac1b2712258c245a0ff506efebd39cd0fc684ba543624932f47f"
     },
     {
       "path": "models/Vxtzq/Crowd-v1.5/index.html",
-      "bytes": 2642,
-      "sha256": "c69ec1234b9409e3b98f96bda2b99d327806988427b916fc086b92059255070c"
+      "bytes": 2638,
+      "sha256": "86cc3fbaeafa5686245f9e5cacf94da4697a0171a623b4db54b715e386c2d0d7"
     },
     {
       "path": "models/XiaomiMiMo/MiMo-VL-7B-SFT-GGUF/b7975f21411187753b237c03e847b04c08d68009/index.html",
-      "bytes": 8713,
-      "sha256": "4a3a2107971cb1acdd43b33c43e51f5efa938c7adf60974d50ce7c1d3bdd62dd"
+      "bytes": 8709,
+      "sha256": "29139f3a1e1eab45bc24595c53f6618830b0a50886c3d7dd179ba33a5366ac41"
     },
     {
       "path": "models/XiaomiMiMo/MiMo-VL-7B-SFT-GGUF/index.html",
-      "bytes": 2698,
-      "sha256": "4261acc21e7929114e2c394a193c88753e9f2608c6e373cb750033bec3dd3025"
+      "bytes": 2694,
+      "sha256": "12d09a12b8c06ff50564bcc2ed6080e95210a2c242abfa57fb02df6ca23c74de"
     },
     {
       "path": "models/XiaomiMiMo/MiMo-VL-7B-SFT/83c70f8af034b51c351d3ed16cabbca43b40f71c/index.html",
-      "bytes": 7078,
-      "sha256": "4ff118fb0d93e0ee97823ffbba8da05034acc3ce52b758387b445a8202a477fe"
+      "bytes": 7074,
+      "sha256": "18fef21c968780559eb35cb58f35849251f4ad783a84c33bb25b901717dcf54f"
     },
     {
       "path": "models/XiaomiMiMo/MiMo-VL-7B-SFT/index.html",
-      "bytes": 2678,
-      "sha256": "709916cb066d05973e4558f21e45cfe6f391855798e703549a59e519e578eca9"
+      "bytes": 2674,
+      "sha256": "44ac316176c61d98665fbba4c9dfeb4a96d2ed9a4a0c3f0fc559ac67d176037d"
     },
     {
       "path": "models/YTan2000/Qwen4.0-35B-A3B-TQ/5dbe86d2d8ae713f57995aefd20025674fe7e10e/index.html",
-      "bytes": 7166,
-      "sha256": "83f40262dce66f79c280e0f8feddb0b01d79dbec60c71f3a8c91f3a2fb67e8cd"
+      "bytes": 7162,
+      "sha256": "84534af8ff2379f25fe8c640a1c84142f3998f68b1de213471257325b1468b13"
     },
     {
       "path": "models/YTan2000/Qwen4.0-35B-A3B-TQ/index.html",
-      "bytes": 2686,
-      "sha256": "16d0525a644ad33eb023fa54e28384982b5cf8941e14362629ad81199e259bd8"
+      "bytes": 2682,
+      "sha256": "ec5e4f1f2518687c4697dfb7b98dbd2d1114dd7724df527fd09bcef415cc9579"
     },
     {
       "path": "models/allenai/OLMo-2-1124-7B-Instruct/470b1fba1ae01581f270116362ee4aa1b97f4c84/index.html",
-      "bytes": 6360,
-      "sha256": "488bc52562300b9e61bd491f42bdafcd38b7416b8dc415b69490eb55fd9cc325"
+      "bytes": 6356,
+      "sha256": "584f2d1e7f28b0731fc039558cb52b26a2c818df1993c66341ab654f43c5960b"
     },
     {
       "path": "models/allenai/OLMo-2-1124-7B-Instruct/index.html",
-      "bytes": 2702,
-      "sha256": "3003c8f9d6cdf729f661f370ee11e2195a0210fbfe700413460206907cc66a89"
+      "bytes": 2698,
+      "sha256": "443962d242794f2901163adfe477d8b7ee29e7da99ab1f2bb2dbe0d67e575976"
     },
     {
       "path": "models/barozp/Qwen4-29B-A3B-Pruned-GGUF/71883e2385a50994c3ae35ba05750faafc64b943/index.html",
-      "bytes": 18951,
-      "sha256": "c429949df7e36db91d782bbf895acbf5060ba24f36ac1a3dad66b36e9aaca268"
+      "bytes": 18947,
+      "sha256": "1eff0a34f5b28b63afd6c95f6a6d0f09e0e8226c0b2eaef4264cecb9a827ac44"
     },
     {
       "path": "models/barozp/Qwen4-29B-A3B-Pruned-GGUF/index.html",
-      "bytes": 2706,
-      "sha256": "5f1c25c5f0bf45916a8c8ee1eea61850251855b1a25ec5409cea89b4867cc1e3"
+      "bytes": 2702,
+      "sha256": "f8ce31031cdffa76e4e6ec08ce305f2a7829f6b53dbf141eed5e48e753861196"
     },
     {
       "path": "models/biggestlocal/hycean12B/a5242d7743fff668f00468075b8f16259e2a1cb6/index.html",
-      "bytes": 7406,
-      "sha256": "682402d6d0908bde50b2131e86d3fb7124573b6e287c5b67a0444baeed26ce31"
+      "bytes": 7402,
+      "sha256": "3876b6bb25fe2ee3ff6d734bfaf3613ed3281dbd3861a5bf28c49c3022ba77bb"
     },
     {
       "path": "models/biggestlocal/hycean12B/index.html",
-      "bytes": 2666,
-      "sha256": "497778a5d0597fa6e635dae7ae91db91111c66d90d776650b6db8794db3a5051"
+      "bytes": 2662,
+      "sha256": "05fdd7a371ab4b5d64b55de91677d97210ede0a38770b2ab95e25fcfc0951ee6"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/916b56a44061fd5cd7d6a8fb632557ed4f724f60/index.html",
-      "bytes": 5855,
-      "sha256": "1a07ea3ed411b0807578ade90440327cbac178f53d5eacd217aeadc6e1289fcc"
+      "bytes": 5851,
+      "sha256": "8df7da1e6d093070d5e98c77f7cfacb97a475d2edd30de1d367473c70c21d468"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/index.html",
-      "bytes": 2734,
-      "sha256": "9e8ef83436aa31d1f7a805da404290e64b15aeb59c7bc6d42588c172d6bc02a3"
+      "bytes": 2730,
+      "sha256": "057dbbf3f610700cbebe0d1f4d77d804199eb1582dd8f5e4408ebadac8a81ed0"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-R1/56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad/index.html",
-      "bytes": 76407,
-      "sha256": "73582dba2016477a375c94787335dfc5f412f34e3156ed7c91a3b88fce20fa1b"
+      "bytes": 76403,
+      "sha256": "546173d2d8d1e173b1573cfa9e63587b24b557586ca5a4f88480c2743768a325"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-R1/index.html",
-      "bytes": 3015,
-      "sha256": "d2102a796a82319aa48083d24afd3afc6f14fe7a99c1f11e0d9c372edcf514a7"
+      "bytes": 3011,
+      "sha256": "bac8f7136b1b3b755c4a4c7a4fabac918da7cfd83a8b19a4912e05ea1eaa3446"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/6821d6ad3681a4b137b066b76094fa82ebd0a380/index.html",
-      "bytes": 29056,
-      "sha256": "d03f6c9b6dca88278b4f88f26f547cae9124030c5c647f082f972c2a519baeb1"
+      "bytes": 29052,
+      "sha256": "5ba567afd8c3c77706399524c073a01c8463085d1bb90c01882b1d926a765a0e"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/index.html",
-      "bytes": 2738,
-      "sha256": "68f2d62ed1863380d046b1d0e8f7e155146650a4e0e67610ac2be6059527390a"
+      "bytes": 2734,
+      "sha256": "2e9f28cdbfd26a0060719df1bd903c4059fc7e336724df9ce23675f30d2ce2b5"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-V4.1-Flash-1017/08c8657f02291e11b6f6b63e0e16014f8e748518/index.html",
-      "bytes": 29043,
-      "sha256": "9322cee72c5bfafd5b86fa129b2a8930fa0c00d613350c899ea2f98f1d3cbf4a"
+      "bytes": 29039,
+      "sha256": "9d1d7bb0138183fc6706061cc937a7221c3b877fda18ecc6bf7988942efd3071"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-V4.1-Flash-1017/index.html",
-      "bytes": 2722,
-      "sha256": "7fc996a81fcb1eecd49b6392090833b5f6d598e0b6e1644ea829115782e3a3cb"
+      "bytes": 2718,
+      "sha256": "646039dd6d174f14208cb16948ace31195832f5692f93fa72d6c4db3404f398e"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-V4.1-Flash/314113f8a7dadb388215396ba5fbee2c610a04d6/index.html",
-      "bytes": 30613,
-      "sha256": "b96e16205dc1d0ca3e3bccc8cf4a4ba94e3ff677dad224577cd92a468505a6fa"
+      "bytes": 30609,
+      "sha256": "65764c49f6a2c8dcafdc440150bab9a1a508005e4200a91a40ce77445446eb9e"
     },
     {
       "path": "models/deepseek-ai/DeepSeek-V4.1-Flash/index.html",
-      "bytes": 2702,
-      "sha256": "32117bc3e60a41a97376b5eaa1342fc42b29b50024306e45176bd80a2820b2dc"
+      "bytes": 2698,
+      "sha256": "86d4461826970c194739d0767c0a85714aa991120b6a82b667795a7a33a9cbf4"
     },
     {
       "path": "models/dronefreak/OpenSTL-weather_uv10_simvp_uniformer_cos_ep50/83d3295c3c3070cdea0a75682105a99c65d9452e/index.html",
-      "bytes": 5953,
-      "sha256": "be77b959357df571b14c8b9faed76c1f5d015c52bfd8d917076bb3442be93895"
+      "bytes": 5949,
+      "sha256": "2408296a2cbe717c44cec7fb45ccd4060bf79e95f3eabc01ea25a876331ad721"
     },
     {
       "path": "models/dronefreak/OpenSTL-weather_uv10_simvp_uniformer_cos_ep50/index.html",
-      "bytes": 2802,
-      "sha256": "c82c1f6177cf032597e4ecc699a2e071bbd88a45c4e42a88ef7f158d0cac676d"
+      "bytes": 2798,
+      "sha256": "7f07969141773b416d2f7e4543d5379a59537555e441ad7c4b5cae92e0fafb4d"
     },
     {
       "path": "models/huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF/6d8e0e402357e249dca44ff401f6aac1a0bda256/index.html",
-      "bytes": 52645,
-      "sha256": "6e93036170809433b33d37d79183eb1fe46fca1a4d85a26a27f33d778dd2287f"
+      "bytes": 52641,
+      "sha256": "5704f8594be9d7dc1f08768ab6edf4da144cfb26e177ca21a6ab3442544c0b1f"
     },
     {
       "path": "models/huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF/index.html",
-      "bytes": 2770,
-      "sha256": "c5e7d39358e64e3f2d31ec81939072df336856ba7c7334e9b349ea0191b72da9"
+      "bytes": 2766,
+      "sha256": "da0beff4da9d5f478c7bea6a540033f96d8d85e5a9f0fb9a79b532ef65644ff4"
     },
     {
       "path": "models/huihui-ai/Huihui-Inkling-2-Mini-abliterated/8a94bbc9ab5eed56161a4e0e8e13880408b16a76/index.html",
-      "bytes": 6379,
-      "sha256": "aa5595d855d1689c2600e1b5f55e1ca44c3f44ce534cf3864ade475d12a1d48f"
+      "bytes": 6375,
+      "sha256": "d93b3b0e10486d5b613ac23684151236b77472e6a74b1aa28fa72b719d7e7986"
     },
     {
       "path": "models/huihui-ai/Huihui-Inkling-2-Mini-abliterated/index.html",
-      "bytes": 2750,
-      "sha256": "795fc28e3a7d3226526071db7f3cc9a1dd449be7833a6f72ec0c2075a5e6d6af"
+      "bytes": 2746,
+      "sha256": "d92e85b16fbda6fdec3dfcf71db0b83513d4c2e422e07746c05eb1c38de40ee6"
     },
     {
       "path": "models/ibm-granite/granite-3.3-2b-instruct/707f574c62054322f6b5b04b6d075f0a8f05e0f0/index.html",
-      "bytes": 6033,
-      "sha256": "a8506c507d57d66c947f49056777d22708194716917028723cfc3dfe93a0103e"
+      "bytes": 6029,
+      "sha256": "6188c8fd9742f4d4d02a6092025a0b27178018bd19669688b026ab72a52668dd"
     },
     {
       "path": "models/ibm-granite/granite-3.3-2b-instruct/index.html",
-      "bytes": 2718,
-      "sha256": "dfecd8787fe1bdfb437af7f2ff4213b61c76d20c76148f29ffb4f5f9d0fad031"
+      "bytes": 2714,
+      "sha256": "2bdb24459ea752283ed6c55fcb5375a2d18efb80c1474ea9046aefa29312f280"
     },
     {
       "path": "models/manateelazycat/Qwen4-35B-A3B-Runtime/5487b9d46a029ca9e76367fdb12f54e2ec48b2ac/index.html",
-      "bytes": 6845,
-      "sha256": "3a284c4254b4503faa311b26022c72be4fd88c70d81a38a3092d5714b11f4891"
+      "bytes": 6841,
+      "sha256": "00d4edafcb1b3391299450b0563e966d2160a1237ac9b7b065a16aa592609bf4"
     },
     {
       "path": "models/manateelazycat/Qwen4-35B-A3B-Runtime/index.html",
-      "bytes": 2722,
-      "sha256": "2daae2c4ff49a76bc19fdb2511780e5c1d6fb95bda24b4b62a692018b33093d4"
+      "bytes": 2718,
+      "sha256": "a6ce9ca3a29fed50286149db3ad9bb7e1c93a5a7aca7034586469ee659a1f184"
     },
     {
       "path": "models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/index.html",
-      "bytes": 7022,
-      "sha256": "d0d8f4f090aa0d15c1225a9e840897cdc301d0665090957be25ebac9c71f7459"
+      "bytes": 7018,
+      "sha256": "723efe5566903220986d407fc89d0830957dc12770df970093d2dae47ade54b4"
     },
     {
       "path": "models/microsoft/Phi-3-mini-4k-instruct/index.html",
-      "bytes": 2706,
-      "sha256": "e6d1358eae5631284149eed19ab147ad9691d92c29c7bf55fc0308c41030f150"
+      "bytes": 2702,
+      "sha256": "7f0e85d790635e32167fd5d30fdb5c2254955608c07d2df90f89cbba891c2f2a"
     },
     {
       "path": "models/mistralai/Mistral-7B-Instruct-v0.3/c170c708c41dac9275d15a8fff4eca08d52bab71/index.html",
-      "bytes": 7216,
-      "sha256": "7fd5fd3934ccb704b8791599162a4c4943a5a4e50af211f80a0c26ca1efad1ed"
+      "bytes": 7212,
+      "sha256": "7aec510a02470b4a3e6323ac220b4f3b360805802c04e7a6583498af133153a8"
     },
     {
       "path": "models/mistralai/Mistral-7B-Instruct-v0.3/index.html",
-      "bytes": 2714,
-      "sha256": "181891f87d6ce4fdc3047e8c0a974cc0db07bc108a4f5e1072450f1d28ea8391"
+      "bytes": 2710,
+      "sha256": "7983ba205b5ecd44a62391f6a44d862212936f2010dd38e8104e6044197034cd"
     },
     {
       "path": "models/moonshotai/Kimi-K3.1-Pro/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/index.html",
-      "bytes": 48139,
-      "sha256": "d4a9853139c20fa507f8740a654e354ac65afd1618301bc080c8a27cb1a9a7e3"
+      "bytes": 48135,
+      "sha256": "19c944872b5ad15e412da0d44222f4a11ef8c67c098ae0a1debace869e51e66e"
     },
     {
       "path": "models/moonshotai/Kimi-K3.1-Pro/index.html",
-      "bytes": 2674,
-      "sha256": "705d4a1ef52da428a9d6c4f538f254d527536e76744591d1a81a5e73449f6342"
+      "bytes": 2670,
+      "sha256": "5aa61dcb7241acb917eecf7f5c5b7bde34816a7458ed305edd89ee0336ba6f0e"
     },
     {
       "path": "models/moonshotai/Kimi-K3/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/index.html",
-      "bytes": 48867,
-      "sha256": "d15cd4bd53ac4978a360641ce223b92bad8fcab010d132902f4e3d27027300e3"
+      "bytes": 48863,
+      "sha256": "b08d50da62fc8024c2e9e31655774950f736beda60232fabc28700be0976ee3b"
     },
     {
       "path": "models/moonshotai/Kimi-K3/index.html",
-      "bytes": 2650,
-      "sha256": "ed4e5fd13719147a72bbc2dd361197513d16d836d963830558d725dd14c8c680"
+      "bytes": 2646,
+      "sha256": "2c10a10aa02b02ca867da9f6176286abd00858cd6810c45f5003201e9f0a17a9"
     },
     {
       "path": "models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/c889ab03f31f12d73b74227bc56f3d3b22ac1fa6/index.html",
-      "bytes": 7637,
-      "sha256": "54dbfb27b35b33d3f4a61460f37d2b06eb954143f86634a43e804a171cc0b691"
+      "bytes": 7633,
+      "sha256": "311c34c426d2bd1a51c2a9af7654b5867ffbb7d94356ba732d25977ad3dc1fcb"
     },
     {
       "path": "models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/index.html",
-      "bytes": 2758,
-      "sha256": "11b818d67ca51904fc86a88dbef3725424a40262f13bcaef35bcaaeb2bc815df"
+      "bytes": 2754,
+      "sha256": "fe8022bcc984d61e14125c1652b62b0caf58536c94830b1d86152eeb31977db3"
     },
     {
       "path": "models/nvidia/Nemotron-3.5-Parse/b2df0e5fcedd292f502e92255d5d3db5b8070685/index.html",
-      "bytes": 34309,
-      "sha256": "d20040148fa2f8f81978801acbdee29607a1f7f09253537248d53342b8f50bce"
+      "bytes": 34305,
+      "sha256": "e5a8e2fb3e442805a03d7f44da621b0c55fe259d7f4c31a47a12014bc5c1f1aa"
     },
     {
       "path": "models/nvidia/Nemotron-3.5-Parse/index.html",
-      "bytes": 2678,
-      "sha256": "1236be48dd6b9496ec66ca9d7c14f659c13c3fa9f250e0692c8dfc866eaa544e"
+      "bytes": 2674,
+      "sha256": "ef2cb7d2efdf486541aa17a21d2865a624fa17c7ec1240aec6009f9154111211"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex25/2310bd08fb340f263c86407beff5270dfd2190c0/index.html",
-      "bytes": 181830,
-      "sha256": "0c1ccdfd63f02327ced7c38968232b4444cd28055fb283a6eb1a1f9480e6cb43"
+      "bytes": 181826,
+      "sha256": "0e84ac5858a8097dedc695f079bf97ce088826145c3065b7a241dc4e33573c24"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex25/index.html",
-      "bytes": 2678,
-      "sha256": "2bdcfbc8936c0bae08bdce49257f06ee166878b3f0ceb6d0a3a46f6393a44f55"
+      "bytes": 2674,
+      "sha256": "4cc8645f25a0a399f8c088ae8b78ce151feaa88e48dd48c2caaec0ceb7e5b8bc"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex32/0fcdb42a15e0d5b064e89419684ad2a399e07501/index.html",
-      "bytes": 268016,
-      "sha256": "eec677ce12a7fc4c5b7e33ec47962c764aaf78b05d23b00fd4c443f3d0cfedd5"
+      "bytes": 268012,
+      "sha256": "1816782a6c221e2c93b750bd1ef48f1a18ee6b8312ca8429fb3f62dfb099c3ee"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex32/index.html",
-      "bytes": 2678,
-      "sha256": "74aa46f82c0c288bd07e306f636dcf651342825cfb24b8bad16ab208f8e42ee9"
+      "bytes": 2674,
+      "sha256": "34572a8702d7597e1766648b9b50cb9924e5ea1f28355f51b7eb431290bede53"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex34/54e8adba96a48840d068d7688491c3bf8a01a76e/index.html",
-      "bytes": 322186,
-      "sha256": "ff44f20a1ecb0133cbc3df2f51c5a5524216a31a7879bcd40234eb21d49937ca"
+      "bytes": 322182,
+      "sha256": "5e069c21239d50aacc4e0020736a307f9fcc96c7a9bcada41002d9cdbb2458e1"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex34/index.html",
-      "bytes": 2678,
-      "sha256": "37a29a39fbf82776a35dd0224cb06f5f61e52346d841ce30f66827e81f3f0a79"
+      "bytes": 2674,
+      "sha256": "fc86011e9c8229591383d78590c84b5177a2a150a440992893ec052ffa54d82b"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex35/89537731d5f3c45dc0ab2494b16f262f47486444/index.html",
-      "bytes": 269575,
-      "sha256": "5bf0d157f079789fa1cdd48c38aec6b588e2dfa4a3294feeb9c63ef8c78ca3cb"
+      "bytes": 269571,
+      "sha256": "7b00b7564306f8578c4395e566c496eb1fa248767614a6119ddfe02ae7e09fb8"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex35/ceb7c280db52319e1ac0e47dc10b267fd90df389/index.html",
-      "bytes": 295517,
-      "sha256": "3b45c87e4c0660e09fd7aa387a78a73fa5644ff2f75643cf5a47af29eadd3695"
+      "bytes": 295513,
+      "sha256": "bf0d4cce8610b35444050dc88262b9f66744c6c5bc7ffcf04a3d0eede30fdaab"
     },
     {
       "path": "models/ood-lab/cl-relay-dtn-ex35/index.html",
-      "bytes": 3255,
-      "sha256": "88fe0714a84e7609934d012790a33d934c5b5d52e77ceeae721f7b0154f6daf4"
+      "bytes": 3251,
+      "sha256": "f4c0956e59f015692c12fac2dbcd43cd62d1bd13ad93369dba560b14b2acf1f7"
     },
     {
       "path": "models/tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1/02fa9952f7db86cdba4e344ec9ec355b6290bd05/index.html",
-      "bytes": 6667,
-      "sha256": "c874d54324daf4e24029d414ef5ec22ce752a06ac390e4fbb4ac4f9b21e49a03"
+      "bytes": 6663,
+      "sha256": "642636d49b498e0b1b514b8e1418c1d11f9a35eeada9df8e44b634629903145c"
     },
     {
       "path": "models/tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1/index.html",
-      "bytes": 2738,
-      "sha256": "10d73988949e7234e26e257de61620120c632ebb244654d7d96e7e1a477c9ffe"
+      "bytes": 2734,
+      "sha256": "268adf62484d53430d8b47740ac5b6cbd9d1fcf2060204d181758bd4e220d116"
     },
     {
       "path": "models/tencent/Hy-Embodied-Apexio-1.0-s-umt5/8dae4c772ce742ce59bcd1dea5df3c5c1e027e22/index.html",
-      "bytes": 7369,
-      "sha256": "d5bf9020fc3fb41d3dfe6ef9a5bbea4f78d257198c0da764fc8344d891b1425c"
+      "bytes": 7365,
+      "sha256": "95f515fe365437be20003e001687b296e970d0c5921538f4a170de51dbdbb4c6"
     },
     {
       "path": "models/tencent/Hy-Embodied-Apexio-1.0-s-umt5/index.html",
-      "bytes": 2726,
-      "sha256": "7f87dfdc3fbbee6404996528d10aeaaf8527b6b478a9c42706fdfe7b6d7e5c7b"
+      "bytes": 2722,
+      "sha256": "2576afb60575c2ae677345ef078c640270d7f5c0330a2b518d1784776b3574e8"
     },
     {
       "path": "models/theGodhead/botmu/47184e3fd70297a6f8789f401e270fa45ac962c0/index.html",
-      "bytes": 9384,
-      "sha256": "c40102692d3c35dfc223721c202ceb3f10d593bfc5edd74427574f438aa590b9"
+      "bytes": 9380,
+      "sha256": "a81e8efac6464ede4e753abd5b3c5a208c532f78fd814c4f7dbf67637dc26c7c"
     },
     {
       "path": "models/theGodhead/botmu/index.html",
-      "bytes": 2642,
-      "sha256": "311e54db6544ad2288e56db0b92efa86cbf7b9762c1fc56a43d19d4d8a375742"
+      "bytes": 2638,
+      "sha256": "566c4285f054625819d04bc8817b5ac4dd92964d414cdcbfdab5a42d92d6fcbe"
     },
     {
       "path": "models/unsloth/Qwen4-35B-A3B-GGUF/85a51187d937d87d799be9a10fa30732ee31432c/index.html",
-      "bytes": 85209,
-      "sha256": "75d89898e0abb13828e0b2aaee2a9e91af7f1fb5cd0ca63bfc89e655759e4c1d"
+      "bytes": 85205,
+      "sha256": "636716fdcc0590f81780d888a71e74a3482ac5b28fd6165c824f42d430f466e5"
     },
     {
       "path": "models/unsloth/Qwen4-35B-A3B-GGUF/index.html",
-      "bytes": 2682,
-      "sha256": "1c81d182a638988490e5eb5ba1d2c3fa470d819a8ab66266f03bc78cff68b7db"
+      "bytes": 2678,
+      "sha256": "ff85fb57832aa5e8af592fb59b21afbc6144a32026a34d110a060d62af9432a4"
     },
     {
       "path": "models/unsloth/Qwen4-35B-A3B-MLX-4bit/a24adf00bacd9ff46c46471bc98c6985fca48b9d/index.html",
-      "bytes": 9455,
-      "sha256": "8d4e76754f2ff1b0ccb01c90dbbdfcc5b07f1d4be243be955f7be71a2fe80aa2"
+      "bytes": 9451,
+      "sha256": "bbc98ac5078393ea401534936a3e5c89fc3feafc1fad6a701b7b9880153a5936"
     },
     {
       "path": "models/unsloth/Qwen4-35B-A3B-MLX-4bit/index.html",
-      "bytes": 2698,
-      "sha256": "a7680efaab89e8128fb35966b4309604ddea8fc1eb8c2d74e3eb30094df9fcc9"
+      "bytes": 2694,
+      "sha256": "8af60ab3430faac0ee65492f17c3467d83dc2e4a65013d481e258ae5ee515e04"
     },
     {
       "path": "models/zai-org/GLM-5.3-BF16/abf42e6c0e53bc29a875511301e7b7fcd220315b/index.html",
-      "bytes": 127636,
-      "sha256": "755e4ade3d79e2b2a6b5d31e2af0df2ad9b88e98f4eda00f791927cfd8177645"
+      "bytes": 127632,
+      "sha256": "19b8eaa71199dbd284ee2ffbca06be6893379c9a2f20219671e97179c16aaa76"
     },
     {
       "path": "models/zai-org/GLM-5.3-BF16/index.html",
-      "bytes": 2658,
-      "sha256": "3904de384dffb1033d717e3a7c129c967270b5f0ee3cfd4b6c0b29e3caca4b7b"
+      "bytes": 2654,
+      "sha256": "212b04e0f7ff053d6c29f431c9edfacc4a33c070ebc295a88a110076cedc7c80"
     },
     {
       "path": "models/zai-org/GLM-5.3-Flash-BF16/f9fed3bbc82291073373d67452e9f25317ef7577/index.html",
-      "bytes": 57447,
-      "sha256": "df2f848065f9834acfa6705a63443871a64300b9439435d6bc23999d573a6aa6"
+      "bytes": 57443,
+      "sha256": "ee053ab24b0de36edca475123e0f6983afd2ca5a09ded914eece673ab8cafcd8"
     },
     {
       "path": "models/zai-org/GLM-5.3-Flash-BF16/index.html",
-      "bytes": 2682,
-      "sha256": "99ae0ad2d7a823e93ba3b8fac1d6431547c06083cc827159f7043b4e720c730c"
+      "bytes": 2678,
+      "sha256": "876f6682dd3e824ba8675fc925a044254b22e1c3d9a7818cdaaaf9bcebc2451b"
     }
   ]
 }
