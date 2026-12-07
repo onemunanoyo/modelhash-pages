@@ -7,6 +7,7 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import zlib
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -35,6 +36,10 @@ RECORDS = (MANIFESTS, OBSERVATIONS, *DOWNLOADS)
 PACKS = "data/packs/"
 PACK_INDEX = PACKS + "index.json"
 PACK = re.compile(rf"{PACKS}([0-9a-f])\.json")
+HASH_SHARD = re.compile(r"data/hashes/[0-9a-f]{2}\.json")
+GZIP_MAGIC = b"\x1f\x8b"
+MAX_JSON_BYTES = 25 * 1024 * 1024
+MAX_DECODED_BYTES = 100 * 1024 * 1024
 
 
 def require(condition, message):
@@ -133,6 +138,29 @@ def strict_json(body):
         return result
 
     return json.loads(body, object_pairs_hook=object_pairs)
+
+
+def expand_gzip(files):
+    decoded = {}
+    encodings = defaultdict(set)
+    total = 0
+    for path, body in files.items():
+        family = "packs" if PACK.fullmatch(path) else "hashes" if HASH_SHARD.fullmatch(path) else None
+        compressed = body.startswith(GZIP_MAGIC)
+        if family:
+            encodings[family].add(compressed)
+        if compressed:
+            require(family and PACK_INDEX in files, "unexpected gzip file: " + path)
+            limit = min(MAX_JSON_BYTES, MAX_DECODED_BYTES - total)
+            inflater = zlib.decompressobj(wbits=31)
+            body = inflater.decompress(body, limit + 1)
+            require(len(body) <= limit and inflater.eof and not inflater.unused_data,
+                    "invalid or oversized gzip JSON: " + path)
+        total += len(body)
+        require(total <= MAX_DECODED_BYTES, "decoded artifact size")
+        decoded[path] = body
+    require(all(len(group) == 1 for group in encodings.values()), "mixed encoding in a JSON file family")
+    return decoded
 
 
 def expand_packs(physical):
@@ -346,8 +374,11 @@ def verify_approval(files, expected_base, signers):
 def review(archive, output, previous, expected_base=None, signers=None, site_only=False):
     files = read_files(archive)
     previous_files = read_files(previous)
-    logical = expand_packs(files)
-    previous_logical = expand_packs(previous_files)
+    if expected_base is not None:
+        verify_approval(files, expected_base, signers)
+    decoded = expand_gzip(files)
+    logical = expand_packs(decoded)
+    previous_logical = expand_packs(expand_gzip(previous_files))
     require(PACK_INDEX not in previous_files or PACK_INDEX in files, "published record pages removed")
     allow_legacy = (not any((asset := ASSET.fullmatch(path)) and asset[1] for path in previous_files)
                     and all(previous_files.get(path) == body for path, body in files.items() if path.endswith(".html")))
@@ -385,9 +416,8 @@ def review(archive, output, previous, expected_base=None, signers=None, site_onl
         review_packed_gguf(logical, active)
     review_history(previous_logical, logical, invalidated)
     review_history(previous_files, files, invalidated)
-    if expected_base is not None:
-        verify_approval(files, expected_base, signers)
-    for path, body in files.items():
+    # The pull request secret scan must see decoded JSON. The ZIP must carry the signed bytes.
+    for path, body in (files if site_only else decoded).items():
         if site_only and path.startswith(".github/"):
             continue
         destination = output / path
