@@ -19,7 +19,7 @@ DATA = (
     rf"checksums/{DIGEST}/SHA256SUMS|gguf/{DIGEST}/(?:index\.json|{DIGEST}/(?:manifest\.json|SHA256SUMS))|"
     r"v1/observations/\d{4}-\d{2}-\d{2}/[0-9a-f-]{36}\.json)"
 )
-PAGE = rf"(?:en/)?(?:about\.html|index\.html|models/{REPO}/(?:[0-9a-f]{{40}}/)?index\.html)"
+PAGE = rf"(?:en/)?(?:about\.html|index\.html|record/index\.html|models/{REPO}/(?:[0-9a-f]{{40}}/)?index\.html)"
 ASSET = re.compile(rf"assets/archive\.(?:({DIGEST})\.)?(css|js)")
 FIXED = {".nojekyll", "CNAME", "assets/archive.css", "assets/archive.js",
          ".github/workflows/artifact-review.yml", ".github/verify-artifact.py"}
@@ -31,6 +31,10 @@ CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'sel
 OBSERVATIONS = "data/v1/observations/"
 MANIFESTS = "data/manifests/"
 DOWNLOADS = ("data/checksums/", "data/gguf/")
+RECORDS = (MANIFESTS, OBSERVATIONS, *DOWNLOADS)
+PACKS = "data/packs/"
+PACK_INDEX = PACKS + "index.json"
+PACK = re.compile(rf"{PACKS}([0-9a-f])\.json")
 
 
 def require(condition, message):
@@ -107,7 +111,7 @@ def read_files(archive):
             root, separator, path = entry.name.partition("/")
             require(root and separator and entry.isfile(), "unexpected archive entry")
             require(path in FIXED or path in {APPROVAL, SIGNATURE} or ASSET.fullmatch(path) or re.fullmatch(PAGE, path)
-                    or re.fullmatch(DATA, path), path)
+                    or re.fullmatch(DATA, path) or path == PACK_INDEX or PACK.fullmatch(path), path)
             require(path not in files, "duplicate file")
             size += entry.size
             require(len(files) < 10_006 and size <= 27 * 1024 * 1024, "artifact size")
@@ -115,9 +119,98 @@ def read_files(archive):
                 require(entry.size <= 2 * 1024 * 1024, "approval size")
             if path == SIGNATURE:
                 require(entry.size <= 4096, "signature size")
+            if path.startswith(PACKS):
+                require(entry.size <= (4096 if path == PACK_INDEX else 25 * 1024 * 1024), "pack size")
             with bundle.extractfile(entry) as stream:
                 files[path] = stream.read()
     return files
+
+
+def strict_json(body):
+    def object_pairs(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), "duplicate JSON key in record pack")
+        return result
+
+    return json.loads(body, object_pairs_hook=object_pairs)
+
+
+def expand_packs(physical):
+    if PACK_INDEX not in physical:
+        require(not any(path.startswith(PACKS) for path in physical), "missing pack index")
+        require(not {"record/index.html", "en/record/index.html"} & physical.keys(), "record page requires packs")
+        return physical
+    require({"record/index.html", "en/record/index.html"} <= physical.keys(), "missing record page")
+    index = strict_json(physical[PACK_INDEX])
+    require(set(index) == {"schema_version", "packs"} and type(index["schema_version"]) is int
+            and index["schema_version"] == 1 and isinstance(index["packs"], dict), "invalid pack index")
+    indexed = {PACKS + bucket + ".json": checksum for bucket, checksum in index["packs"].items()}
+    require(set(indexed) == {path for path in physical if PACK.fullmatch(path)}, "pack index does not match files")
+
+    files = dict(physical)
+    packed_paths = {}
+    repos = {}
+    for path, checksum in indexed.items():
+        require(hashlib.sha256(physical[path]).hexdigest() == checksum, "pack digest does not match: " + path)
+        bucket = PACK.fullmatch(path)[1]
+        pack = strict_json(physical[path])
+        require(set(pack) == {"files", "repos"} and isinstance(pack["files"], dict) and isinstance(pack["repos"], dict)
+                and pack["repos"], "invalid pack: " + path)
+        for repo, metadata in pack["repos"].items():
+            require(re.fullmatch(REPO, repo) and hashlib.sha256(repo.encode()).hexdigest()[0] == bucket
+                    and repo not in repos, "invalid repository in pack: " + repo)
+            repos[repo] = metadata
+        for entry, body in pack["files"].items():
+            require(entry.startswith(RECORDS) and re.fullmatch(DATA, entry) and entry not in files
+                    and isinstance(body, str), "invalid or duplicate packed record: " + entry)
+            files[entry] = body.encode()
+            packed_paths[entry] = bucket
+
+    verify_pack_routes(physical, files, packed_paths, repos)
+    return files
+
+
+def verify_pack_routes(physical, files, packed_paths, repos):
+    manifests = {}
+    histories = defaultdict(list)
+    revisions = defaultdict(lambda: defaultdict(list))
+    direct = defaultdict(set)
+
+    for path in sorted(files):
+        if path.startswith(MANIFESTS):
+            manifest = json.loads(files[path])
+            digest = PurePosixPath(path).stem
+            manifests[digest] = manifest["repo_id"]
+            revisions[manifest["repo_id"]][manifest["revision"]].append(digest)
+    for path in files:
+        if path.startswith(OBSERVATIONS):
+            record = json.loads(files[path])
+            event = record["event"]
+            repo = event["repo_id"]
+            require(path == f'{OBSERVATIONS}{event["observed_at"][:10]}/{event["event_id"]}.json',
+                    "observation address does not match: " + path)
+            histories[repo].append((record["seq"], [path, record["result"], event["observed_at"], event["revision"],
+                                                     event["manifest_digest"], event.get("amendment", {}).get("affected_digest")]))
+        elif path.startswith(RECORDS):
+            repo = manifests[path.split("/")[2].removesuffix(".json")]
+        else:
+            continue
+        if path in physical:
+            direct[repo].add(path)
+        else:
+            require(packed_paths[path] == hashlib.sha256(repo.encode()).hexdigest()[0], "record in wrong pack: " + path)
+
+    require(set(repos) == set(histories) and (set(revisions) | set(direct)) <= repos.keys(), "record repositories differ")
+    require(json.loads(physical["data/repositories.json"]) == [{"repo": repo} for repo in sorted(repos)],
+            "repository search differs from record packs")
+    for repo, metadata in repos.items():
+        history = [row for _, row in sorted(histories[repo], key=lambda item: item[0])]
+        commits = {row[3] for row in history if row[3]}
+        require(set(metadata) == {"history", "revisions", "direct"} and metadata["history"] == history
+                and set(revisions[repo]) <= commits
+                and metadata["revisions"] == {commit: revisions[repo].get(commit, []) for commit in commits}
+                and len(metadata["direct"]) == len(direct[repo]) and set(metadata["direct"]) == direct[repo],
+                "record routes differ from archive: " + repo)
 
 
 def archive_index(files):
@@ -177,6 +270,37 @@ def review_downloads_and_search(files, active):
     require(not expected, "missing search index files")
 
 
+def review_packed_gguf(files, active):
+    for digest in active:
+        source = json.loads(files[f"{MANIFESTS}{digest}.json"])
+        base = f"data/gguf/{digest}/"
+        gguf_files = {file["path"]: file for file in source["files"] if file["path"].lower().endswith(".gguf")}
+        if not gguf_files:
+            require(base + "index.json" not in files, "unexpected GGUF index: " + base)
+            continue
+        index = json.loads(files[base + "index.json"])
+        require(index["schema_version"] == 1 and index["source_manifest_sha256"] == digest, "wrong GGUF source: " + base)
+        for entry in index["variants"]:
+            variant = entry["manifest_sha256"]
+            require(re.fullmatch(DIGEST, variant), "invalid GGUF manifest address: " + base)
+            prefix = base + variant + "/"
+            manifest = json.loads(files[prefix + "manifest.json"])
+            require(entry["file_count"] == len(manifest["files"]) > 0
+                    and entry["inventory_status"] == manifest["inventory_status"]
+                    and entry["coverage_status"] == manifest["coverage_status"], "wrong GGUF variant status: " + prefix)
+            require({key: value for key, value in manifest.items() if key not in {"files", "coverage_status", "inventory_status"}}
+                    == {key: value for key, value in source.items() if key not in {"files", "coverage_status", "inventory_status"}},
+                    "wrong GGUF variant source: " + prefix)
+            require(all(gguf_files.pop(file["path"], None) == file for file in manifest["files"]),
+                    "wrong or repeated GGUF file: " + prefix)
+            checksums = checksum_bytes(manifest)
+            need_download = (manifest["inventory_status"] == manifest["coverage_status"] == "complete"
+                             and checksums.count(b"\n") == len(manifest["files"]))
+            require(entry["checksums_available"] is need_download and (prefix + "SHA256SUMS" in files) == need_download,
+                    "GGUF checksum availability differs: " + prefix)
+        require(not gguf_files, "GGUF index omits files: " + base)
+
+
 def review_history(previous, files, invalidated):
     for path, body in previous.items():
         if path.startswith((MANIFESTS, OBSERVATIONS)) or ASSET.fullmatch(path):
@@ -222,12 +346,15 @@ def verify_approval(files, expected_base, signers):
 def review(archive, output, previous, expected_base=None, signers=None, site_only=False):
     files = read_files(archive)
     previous_files = read_files(previous)
+    logical = expand_packs(files)
+    previous_logical = expand_packs(previous_files)
+    require(PACK_INDEX not in previous_files or PACK_INDEX in files, "published record pages removed")
     allow_legacy = (not any((asset := ASSET.fullmatch(path)) and asset[1] for path in previous_files)
                     and all(previous_files.get(path) == body for path, body in files.items() if path.endswith(".html")))
     require(files.get("CNAME") in {b"modelhash.onemunanoyo.org", b"modelhash.onemunanoyo.org\n"}, "unexpected CNAME")
     require(files.get(".nojekyll") == b"", "unexpected .nojekyll")
     require({"index.html", "en/index.html"} <= files.keys(), "missing homepage")
-    for path, body in files.items():
+    for path, body in logical.items():
         if path.endswith(".html"):
             html = Page(path, files, allow_legacy)
             html.feed(body.decode())
@@ -248,12 +375,15 @@ def review(archive, output, previous, expected_base=None, signers=None, site_onl
                 manifest_path = f"data/manifests/{digest}.json"
             else:
                 manifest_path = posixpath.join(posixpath.dirname(path), "manifest.json")
-            require(body and body == checksum_bytes(json.loads(files[manifest_path])), path)
+            require(body and body == checksum_bytes(json.loads(logical[manifest_path])), path)
         elif path.startswith(OBSERVATIONS):
             require(json.loads(body)["event"]["evidence"] == [], path)
 
-    active, invalidated = archive_index(files)
-    review_downloads_and_search(files, active)
+    active, invalidated = archive_index(logical)
+    review_downloads_and_search(logical, active)
+    if PACK_INDEX in files:
+        review_packed_gguf(logical, active)
+    review_history(previous_logical, logical, invalidated)
     review_history(previous_files, files, invalidated)
     if expected_base is not None:
         verify_approval(files, expected_base, signers)
