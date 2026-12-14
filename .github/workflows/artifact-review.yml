@@ -15,7 +15,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: modelhash-${{ github.ref == 'refs/heads/release-control' && 'publication' || github.run_id }}
+  group: modelhash-${{ github.ref == 'refs/heads/codex/modelhash-release-control-v2' && 'publication' || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -68,7 +68,7 @@ jobs:
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
 
   release-artifact:
-    if: github.ref == 'refs/heads/release-control' && inputs.commit == ''
+    if: github.ref == 'refs/heads/codex/modelhash-release-control-v2' && inputs.commit == ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -99,7 +99,7 @@ jobs:
           retention-days: 1
 
   deploy:
-    if: github.ref == 'refs/heads/release-control' && inputs.publish
+    if: github.ref == 'refs/heads/codex/modelhash-release-control-v2' && inputs.publish
     needs: release-artifact
     runs-on: ubuntu-latest
     timeout-minutes: 10
