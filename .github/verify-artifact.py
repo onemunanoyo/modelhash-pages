@@ -38,8 +38,10 @@ PACK_INDEX = PACKS + "index.json"
 PACK = re.compile(rf"{PACKS}([0-9a-f])\.json")
 HASH_SHARD = re.compile(r"data/hashes/[0-9a-f]{2}\.json")
 GZIP_MAGIC = b"\x1f\x8b"
-MAX_JSON_BYTES = 25 * 1024 * 1024
-MAX_DECODED_BYTES = 100 * 1024 * 1024
+MAX_ASSET_BYTES = 25 * 1024 * 1024
+MAX_JSON_BYTES = MAX_ASSET_BYTES
+MAX_ARTIFACT_BYTES = 66 * 1024 * 1024
+MAX_DECODED_BYTES = 256 * 1024 * 1024
 
 
 def require(condition, message):
@@ -119,7 +121,8 @@ def read_files(archive):
                     or re.fullmatch(DATA, path) or path == PACK_INDEX or PACK.fullmatch(path), path)
             require(path not in files, "duplicate file")
             size += entry.size
-            require(len(files) < 10_006 and size <= 27 * 1024 * 1024, "artifact size")
+            require(entry.size <= MAX_ASSET_BYTES, "asset size: " + path)
+            require(len(files) < 10_006 and size <= MAX_ARTIFACT_BYTES, "artifact size")
             if path == APPROVAL:
                 require(entry.size <= 2 * 1024 * 1024, "approval size")
             if path == SIGNATURE:
